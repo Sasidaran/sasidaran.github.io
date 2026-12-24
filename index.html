@@ -1,512 +1,1215 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sasidaran Sudhakaran, Resume</title>
-    <link rel="shortcut icon" type="image/x-icon" href="public/images/318446.ico" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Slab:wght@300;400&display=swap">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
-    <style>
-        /* General Body and Layout */
-        body {
-            font-family: 'Roboto Slab', serif;
-            line-height: 1.7;
-            background: #111;
-            color: #f1f1f1;
-            padding: 40px 0;
-            position: relative;
-            overflow-x: hidden;
-        }
-    
-        /* Animated Background */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #111;
-            background-image:
-                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="10" y="20" font-family="Montserrat" font-size="12" fill="rgba(230, 126, 34, 0.1)">AWS</text><text x="60" y="80" font-family="Montserrat" font-size="12" fill="rgba(52, 152, 219, 0.1)">Azure</text><text x="30" y="50" font-family="Montserrat" font-size="12" fill="rgba(46, 204, 113, 0.1)">Kubernetes</text><text x="80" y="30" font-family="Montserrat" font-size="12" fill="rgba(255, 255, 255, 0.08)">Python</text><text x="45" y="95" font-family="Montserrat" font-size="12" fill="rgba(230, 126, 34, 0.1)">Synapse</text><text x="5" y="70" font-family="Montserrat" font-size="12" fill="rgba(52, 152, 219, 0.1)">DevOps</text></svg>'),
-                radial-gradient(circle, rgba(46, 204, 113, 0.1), transparent 30%),
-                radial-gradient(circle, rgba(230, 126, 34, 0.08), transparent 25%),
-                radial-gradient(circle, rgba(52, 152, 219, 0.12), transparent 40%);
-            background-size: 200px 200px, 500px 500px, 400px 400px, 600px 600px;
-            background-repeat: repeat-x, no-repeat, no-repeat, no-repeat;
-            background-position: 0 0, 10% 20%, 90% 80%, 30% 60%;
-            animation: moveBackground 30s linear infinite, moveText 30s linear infinite;
-            z-index: -1;
-        }
-    
-        @keyframes moveBackground {
-            from {
-                background-position: 0 0, 10% 20%, 90% 80%, 30% 60%;
-            }
-            to {
-                background-position: 200px 0, 15% 25%, 95% 85%, 35% 65%;
-            }
-        }
-        @keyframes moveText {
-            from {
-                background-position-x: 0;
-            }
-            to {
-                background-position-x: 200px;
-            }
-        }
-    
-        /* Resume Container */
-        #resumecontainer {
-            background: #1e1e1e;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            padding: 50px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            z-index: 1;
-        }
-    
-        /* Headers and Highlights */
-        .main-heading {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 3.5em;
-            color: #e67e22; /* A warm, standout color */
-            border-bottom: 3px solid #e67e22;
-            padding-bottom: 15px;
-            margin-bottom: 40px;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-    
-        .highlights {
-            display: block;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 1.5em;
-            color: #2ecc71; /* A contrasting, cool color */
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-    
-        .inner-heading {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 400;
-            font-size: 1.3em;
-            color: #bdc3c7;
-            margin-top: 25px;
-            margin-bottom: 10px;
-        }
-    
-        /* Sidebar and Flip Photo */
-        .sidebar {
-            padding: 20px;
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
-        }
-    
-        .flip-container {
-            perspective: 1000px;
-            width: 150px;
-            height: 150px;
-            margin: 0 auto 30px auto;
-        }
-    
-        .flipper {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.8s;
-            transform-style: preserve-3d;
-        }
-    
-        .flip-container:hover .flipper {
-            transform: rotateY(180deg);
-        }
-    
-        .front, .back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border-radius: 50%;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-    
-        .front {
-            background-image: url('https://s.gravatar.com/avatar/f16b71baaad2a57e4195336eae2b4c49?s=150');
-            background-size: cover;
-            background-position: center;
-            border: 4px solid #e67e22;
-        }
-    
-        .back {
-            background-color: #2ecc71;
-            color: #1e1e1e;
-            transform: rotateY(180deg);
-            flex-direction: column;
-            padding: 15px;
-            font-size: 0.9em;
-            text-align: center;
-            border: 4px solid #2ecc71;
-        }
-    
-        .back a {
-            color: #1e1e1e;
-            font-weight: bold;
-            text-decoration: none;
-        }
-    
-        /* Skills List */
-        .skills {
-            list-style: none;
-            padding-left: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .skills li {
-            background: rgba(255, 255, 255, 0.1);
-            color: #f1f1f1;
-            padding: 8px 15px;
-            border-radius: 25px;
-            font-size: 0.9em;
-            transition: background 0.3s;
-        }
-        .skills li:hover {
-            background: #e67e22;
-        }
-    
-        /* Project/Experience Details */
-        .experience .job-entry {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            border-left: 3px solid #2ecc71;
-        }
-    
-        .job-entry h4 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            color: #e67e22;
-            margin-top: 0;
-            margin-bottom: 5px;
-        }
-    
-        .job-entry .job-details {
-            font-size: 0.9em;
-            color: #bdc3c7;
-            margin-bottom: 15px;
-        }
-    
-        .job-entry .skills-list {
-            font-size: 0.9em;
-            font-style: italic;
-            color: #aaa;
-            margin-top: 15px;
-        }
-    
-        /* Table */
-        .table {
-            background-color: transparent;
-            color: #f1f1f1;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .table thead tr {
-            background-color: rgba(255, 255, 255, 0.05);
-        }
-        .table-striped > tbody > tr:nth-of-type(odd) {
-            background-color: rgba(255, 255, 255, 0.03);
-        }
-        .table-bordered > thead > tr > th, .table-bordered > tbody > tr > td {
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .table-hover > tbody > tr:hover {
-            background-color: rgba(255, 255, 255, 0.08);
-        }
-    
-        /* Social Icons */
-        .socialIconBig li {
-            display: inline-block;
-            margin-left: 15px;
-        }
-        .socialIconBig img {
-            width: 32px;
-            height: 32px;
-            filter: grayscale(100%) invert(100%);
-            transition: filter 0.3s;
-        }
-        .socialIconBig img:hover {
-            filter: grayscale(0%) invert(0%);
-        }
-    
-        /* Logo Panels */
-        .logo-panel {
-            position: fixed;
-            top: 20%;
-            width: 80px;
-            padding: 10px 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            z-index: 10;
-        }
-        .logo-panel.left {
-            left: 0;
-        }
-        .logo-panel.right {
-            right: 0;
-        }
-        .logo-panel svg {
-            width: 40px;
-            height: 40px;
-            transition: transform 0.3s;
-        }
-        .logo-panel svg:hover {
-            transform: scale(1.1);
-        }
-    
-        /* New fixed sidebar */
-        .fixed-sidebar {
-            position: fixed;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 80px;
-            background: rgba(30, 30, 30, 0.8);
-            border-radius: 10px 0 0 10px;
-            padding: 10px 0;
-            text-align: center;
-            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
-            z-index: 10;
-        }
-        .fixed-sidebar a {
-            color: #e67e22;
-            text-decoration: none;
-            display: block;
-            font-size: 0.8em;
-            font-weight: bold;
-            padding: 10px 0;
-        }
-        .fixed-sidebar a:hover {
-            color: #2ecc71;
-        }
-        .fixed-sidebar .icon {
-            font-size: 2em;
-            display: block;
-        }
-    
-        @media (max-width: 991px) {
-            .sidebar {
-                border-right: none;
-                text-align: center;
-            }
-            .flip-container {
-                margin-top: 20px;
-            }
-            .fixed-sidebar, .logo-panel {
-                display: none;
-            }
-        }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Sasidaran Sudhakaran — Lead Data Engineer (Principal Engineer capacity) in Sydney. 17+ years modernising bank data platforms with Azure Synapse, Databricks, PySpark and practical AI agents. Google Generative AI Leader." />
+<meta name="keywords" content="Sasidaran Sudhakaran, Lead Data Engineer, Principal Data Engineer, Azure Synapse, Databricks, PySpark, Azure Data Factory, Data Engineering, AI Agents, Generative AI Leader, Sydney, TCS, ING Australia" />
+<meta name="author" content="Sasidaran Sudhakaran" />
+<link rel="canonical" href="https://sasidaran.github.io/" />
+<link rel="icon" href="https://github.com/sasidaran.png?size=64" />
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/sasidaran/sasidaran.github.io/master/sasi%20passport%20size%20photo_1.jpg" fetchpriority="high" />
+<meta property="og:title" content="Sasidaran Sudhakaran — Lead Data Engineer | Azure Synapse, Databricks & AI Agents" />
+<meta property="og:description" content="17+ years modernising bank data platforms with Azure Synapse, Databricks, PySpark and practical AI agents. Google Generative AI Leader, based in Sydney." />
+<meta property="og:image" content="https://github.com/sasidaran.png?size=460" />
+<meta property="og:image:alt" content="Sasidaran Sudhakaran" />
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="https://sasidaran.github.io/" />
+<meta property="og:site_name" content="Sasidaran Sudhakaran" />
+<meta property="og:locale" content="en_AU" />
+<meta property="profile:first_name" content="Sasidaran" />
+<meta property="profile:last_name" content="Sudhakaran" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Sasidaran Sudhakaran — Lead Data Engineer" />
+<meta name="twitter:description" content="Azure Synapse & Databricks · Generative AI Leader · AI Agents · Sydney. 17+ years building data platforms for global banks." />
+<meta name="twitter:image" content="https://github.com/sasidaran.png?size=460" />
+<meta name="twitter:image:alt" content="Sasidaran Sudhakaran" />
+<title>Sasidaran Sudhakaran — Lead Data Engineer | Azure Synapse, Databricks & AI Agents</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sasidaran Sudhakaran",
+  "url": "https://sasidaran.github.io/",
+  "image": "https://github.com/sasidaran.png?size=460",
+  "jobTitle": "Lead Data Engineer (Principal Engineer capacity)",
+  "description": "Lead Data Engineer in Sydney with 17+ years modernising bank data platforms using Azure Synapse, Databricks, PySpark and practical AI agents.",
+  "worksFor": { "@type": "Organization", "name": "Tata Consultancy Services" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Sydney", "addressRegion": "NSW", "addressCountry": "AU" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "INSEAD" },
+    { "@type": "CollegeOrUniversity", "name": "Anna University" }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/sasidarans",
+    "https://github.com/sasidaran"
+  ],
+  "knowsAbout": [
+    "Data Engineering", "Azure Synapse Analytics", "Databricks", "PySpark",
+    "Azure Data Factory", "AI Agents", "Generative AI", "Amazon Web Services (AWS)",
+    "Microsoft Azure", "Cloud Computing", "PostgreSQL", "Python", "Kafka",
+    "Azure DevOps", "Kubernetes", "Terraform", "Docker", "Ansible",
+    "Ruby on Rails", "Go", "Microservices APIs", "Data Products"
+  ],
+  "hasCredential": [
+    { "@type": "EducationalOccupationalCredential", "name": "Generative AI Leader Certification", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "Google" } },
+    { "@type": "EducationalOccupationalCredential", "name": "GitHub Foundations", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "GitHub" } },
+    { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Fundamentals", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
+    { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Power Platform Fundamentals", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#060a13; --bg-2:#0a1120; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+    --text:#eef2ff; --muted:#a3b0cb; --faint:#71809f; --line:rgba(148,163,255,.16);
+    --accent:#22d3ee; --accent-2:#a78bfa; --accent-3:#34d399; --accent-4:#f472b6;
+    --chip:rgba(148,163,255,.10); --nav:rgba(10,17,32,.72); --shadow:0 24px 60px rgba(0,0,0,.45);
+    --grad:linear-gradient(92deg,var(--accent),var(--accent-2) 55%,var(--accent-4));
+    --radius:20px;
+  }
+  [data-theme="light"]{
+    --bg:#eef1f8; --bg-2:#e3e9f6; --surface:rgba(255,255,255,.68); --surface-2:rgba(255,255,255,.9);
+    --text:#0b1226; --muted:#46536e; --faint:#6b7892; --line:rgba(15,23,42,.12);
+    --chip:rgba(37,99,235,.08); --nav:rgba(255,255,255,.78); --shadow:0 24px 50px rgba(30,41,82,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:104px}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Public Sans",system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s,color .35s}
+  ::selection{background:var(--accent);color:#04121a}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ambient background */
+  .bg{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(900px 520px at 85% -10%,rgba(167,139,250,.22),transparent 60%),
+    radial-gradient(820px 520px at -10% 18%,rgba(34,211,238,.16),transparent 60%),
+    radial-gradient(700px 600px at 60% 110%,rgba(52,211,153,.10),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg-2) 55%,var(--bg));}
+  .bg::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.16;
+    -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%);}
+
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:120;border-radius:0 3px 3px 0}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  header.nav{position:sticky;top:14px;z-index:100;padding:14px 16px 0}
+  .nav-pill{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
+    background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid var(--line);border-radius:999px;padding:8px 10px;box-shadow:var(--shadow)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Sora,sans-serif;font-weight:800;margin-right:auto;padding-left:6px}
+  .brand .mark{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:14px;letter-spacing:.02em;flex:none;position:relative;overflow:hidden;box-shadow:0 0 0 2px var(--line)}
+  .brand .mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+  .brand span{font-size:15px}
+  .nav-pill nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+  .nav-pill nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:9px 13px;border-radius:999px;transition:color .2s,background .2s}
+  .nav-pill nav a:hover{color:var(--text);background:var(--chip)}
+  .nav-pill nav a.active{color:var(--text);background:var(--chip);box-shadow:inset 0 0 0 1px var(--line)}
+  .icon-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--text);width:40px;height:40px;border-radius:999px;cursor:pointer;font-size:16px;display:grid;place-items:center;transition:background .2s,transform .2s;flex:none}
+  .icon-btn:hover{background:var(--surface-2);transform:translateY(-1px)}
+  .pdf-btn{appearance:none;border:0;cursor:pointer;background:var(--grad);color:#fff;font:700 13.5px "Public Sans",sans-serif;padding:0 16px;height:40px;border-radius:999px;transition:filter .2s,transform .2s;flex:none}
+  .pdf-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center;padding:76px 0 56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px 7px 12px;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent-3);box-shadow:0 0 0 0 rgba(52,211,153,.55);animation:pulse 2.2s infinite;flex:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  h1{font-family:Sora,sans-serif;font-size:clamp(42px,6.4vw,74px);line-height:1.04;letter-spacing:-.028em;margin:24px 0 22px;font-weight:800}
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(17px,2vw,19.5px);color:var(--muted);max-width:36em;margin:0 0 14px}
+  .lead strong{color:var(--text)}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit;transition:transform .2s,background .2s,filter .2s;min-height:48px}
+  .btn:hover{transform:translateY(-2px);background:var(--surface-2)}
+  .btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:0 12px 32px rgba(124,93,250,.35)}
+  .btn.primary:hover{filter:brightness(1.12)}
+  .hero-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14.5px;font-weight:600}
+  .hero-links a,.hero-links button{color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;padding:6px 0;transition:color .2s}
+  .hero-links a:hover,.hero-links button:hover{color:var(--accent)}
+
+  /* focus card */
+  .focus-card{position:relative;border-radius:26px;padding:1px;background:linear-gradient(150deg,rgba(34,211,238,.65),rgba(167,139,250,.5) 45%,rgba(244,114,182,.45));box-shadow:var(--shadow)}
+  .focus-inner{background:color-mix(in srgb,var(--bg-2) 88%,transparent);backdrop-filter:blur(14px);border-radius:25px;padding:28px}
+  [data-theme="light"] .focus-inner{background:rgba(255,255,255,.92)}
+  .focus-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .live{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--accent-3);text-transform:uppercase}
+  .focus-card h2{font-family:Sora,sans-serif;font-size:26px;line-height:1.2;margin:16px 0 4px;letter-spacing:-.01em}
+  .focus-sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+  .pipeline{display:flex;align-items:center;gap:0;margin:6px 0 22px;flex-wrap:nowrap}
+  .node{flex:1;text-align:center;min-width:0}
+  .node .ball{width:44px;height:44px;margin:0 auto 7px;border-radius:14px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--accent)}
+  .node:nth-child(3) .ball{color:var(--accent-2)} .node:nth-child(5) .ball{color:var(--accent-4)} .node:nth-child(7) .ball{color:var(--accent-3)}
+  .node small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--muted);line-height:1.3}
+  .pipe-line{flex:0 0 22px;height:2px;margin-bottom:30px;background-image:linear-gradient(90deg,var(--accent) 55%,transparent 45%);background-size:9px 2px;animation:flow 1.1s linear infinite;opacity:.75}
+  @keyframes flow{to{background-position:9px 0}}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;border-top:1px solid var(--line);padding-top:18px}
+  .meta dt{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+  .meta dd{margin:0;font-weight:600;font-size:14.5px;line-height:1.45}
+
+  /* profile photo */
+  .profile-row{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .avatar-wrap{position:relative;width:148px;height:148px;flex:none;border-radius:50%;padding:4px;background:var(--grad);box-shadow:0 18px 42px rgba(124,93,250,.38)}
+  .avatar-wrap::after{content:"";position:absolute;right:9px;bottom:11px;width:20px;height:20px;border-radius:50%;background:var(--accent-3);border:3px solid var(--bg-2);z-index:2}
+  .avatar-fallback{position:absolute;inset:4px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#123a52,#3b2a6e);color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:44px;letter-spacing:.02em}
+  .avatar-wrap img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;object-position:center 15%;display:block;z-index:1}
+  /* portrait at top of hero copy: only needed once the hero stacks */
+  .hero-portrait{display:none;margin:0 0 26px}
+  .hero-portrait .avatar-wrap{width:136px;height:136px}
+  /* portrait in About */
+  .about-photo{display:flex;align-items:center;gap:18px;margin-bottom:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .about-photo .avatar-wrap{width:96px;height:96px;box-shadow:0 12px 30px rgba(124,93,250,.32)}
+  .about-photo .avatar-wrap::after{right:4px;bottom:6px;width:16px;height:16px}
+  .about-photo .avatar-fallback{font-size:30px}
+  .about-photo .profile-chips{justify-content:flex-start}
+  .profile-id{min-width:0}
+  .profile-id .name{font-family:Sora,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin:0}
+  .profile-id .role-line{color:var(--muted);font-size:14.5px;margin:3px 0 10px;line-height:1.45}
+  .profile-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .profile-chips span{font-size:12px;font-weight:700;color:var(--muted);background:var(--chip);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+
+  /* top skills strip */
+  .top-skills{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
+  .top-skills .ts-label{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+  .top-skills span:not(.ts-label){font-size:12.5px;font-weight:700;color:var(--text);background:var(--chip);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .headline-line{font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.7;color:var(--accent);margin:0 0 18px;letter-spacing:.01em}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:14px;align-items:stretch}
+  .about-copy{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;backdrop-filter:blur(10px)}
+  .about-copy p{margin:0 0 16px;color:var(--muted);font-size:16px}
+  .about-copy p:last-child{margin-bottom:0}
+  .about-copy strong{color:var(--text)}
+  .about-copy .signoff{font-family:Sora,sans-serif;font-weight:700;color:var(--text);font-size:15px}
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
+  .pillar:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.45)}
+  .pillar .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);color:var(--accent);margin-bottom:16px}
+  .pillar:nth-child(2) .icon{color:var(--accent-2)} .pillar:nth-child(3) .icon{color:var(--accent-4)} .pillar:nth-child(4) .icon{color:var(--accent-3)}
+  .pillar h3{font-family:Sora,sans-serif;font-size:17.5px;margin:0 0 8px;line-height:1.35;letter-spacing:-.01em}
+  .pillar p{margin:0;color:var(--muted);font-size:14.5px}
+  .pillar .proof{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text)}
+  .pillar .proof span{color:var(--accent-3)}
+  @media (max-width:960px){.about-grid{grid-template-columns:1fr}}
+  @media (max-width:620px){.pillars{grid-template-columns:1fr}.about-copy{padding:24px}}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:8px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;backdrop-filter:blur(10px)}
+  .stat .num{font-family:Sora,sans-serif;font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat p{margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+
+  /* ticker */
+  .ticker{margin:52px 0 0;border-block:1px solid var(--line);padding:15px 0;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 34s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:var(--faint);padding:0 20px;white-space:nowrap;display:flex;align-items:center;gap:40px}
+  .ticker-track span::after{content:"◆";font-size:8px;color:var(--accent);opacity:.7}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* sections */
+  section{padding:88px 0 6px}
+  .sec-head{display:flex;align-items:flex-end;gap:26px;margin-bottom:40px;flex-wrap:wrap}
+  .sec-head .idx{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:14px;font-weight:600;padding-bottom:12px}
+  .sec-head h2{font-family:Sora,sans-serif;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.022em;margin:0;line-height:1.1}
+  .sec-head p{margin:0 0 4px auto;color:var(--muted);max-width:34em;font-size:15.5px}
+  .reveal{transform:translateY(24px);transition:transform .65s ease}
+  .reveal.in{transform:none}
+
+  /* impact bento */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,background .25s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 20% -10%,rgba(34,211,238,.13),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
+  .card:hover::before{opacity:1}
+  .span3{grid-column:span 3}.span2{grid-column:span 2}.span6{grid-column:span 6}
+  .card .icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);color:var(--accent);margin-bottom:18px}
+  .card:nth-child(2) .icon{color:var(--accent-2)} .card:nth-child(3) .icon{color:var(--accent-4)}
+  .card:nth-child(4) .icon{color:var(--accent-3)} .card:nth-child(5) .icon{color:var(--accent-2)} .card:nth-child(6) .icon{color:var(--accent)}
+  .card h3{font-family:Sora,sans-serif;font-size:20px;margin:0 0 9px;letter-spacing:-.01em;line-height:1.3}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card .big{font-family:Sora,sans-serif;font-size:clamp(38px,4.6vw,54px);font-weight:800;letter-spacing:-.025em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .tag{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--chip);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+  .wide-flex{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+  .wide-flex .grow{flex:1;min-width:260px}
+  .wide-num{text-align:center;padding:6px 10px}
+  .wide-num .big{margin-bottom:4px}
+  .wide-num small{color:var(--muted);font-size:13px;font-weight:600}
+
+  /* skills */
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+  .filter-btn{appearance:none;cursor:pointer;font:700 14px "Public Sans",sans-serif;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:10px 19px;border-radius:999px;transition:all .2s;min-height:42px}
+  .filter-btn:hover{color:var(--text);transform:translateY(-1px)}
+  .filter-btn[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(124,93,250,.32)}
+  .skills-count{color:var(--faint);font-size:13.5px;margin:0 0 22px;font-family:"JetBrains Mono",monospace}
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .skills-grid.single{grid-template-columns:1fr}
+  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;backdrop-filter:blur(10px);animation:fadeIn .45s ease}
+  .skill-group[hidden]{display:none}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .skill-group h3{font-family:Sora,sans-serif;font-size:19px;margin:0 0 6px;display:flex;align-items:center;gap:11px}
+  .skill-group h3 .swatch{width:11px;height:11px;border-radius:4px;background:var(--accent);flex:none}
+  .skill-group[data-cat="cloud"] h3 .swatch{background:var(--accent-2)}
+  .skill-group[data-cat="devops"] h3 .swatch{background:var(--accent-3)}
+  .skill-group[data-cat="languages"] h3 .swatch{background:var(--accent-4)}
+  .skill-group>p{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--line);transition:transform .18s,border-color .18s,color .18s;cursor:default}
+  .chip:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+
+  /* featured projects */
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .project-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;backdrop-filter:blur(10px);text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,background .25s;position:relative;overflow:hidden}
+  .project-card::before{content:"";position:absolute;inset:0;background:radial-gradient(380px 190px at 85% -10%,rgba(167,139,250,.16),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .project-card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.55)}
+  .project-card:hover::before{opacity:1}
+  .project-card.featured{background:linear-gradient(155deg,rgba(34,211,238,.13),rgba(167,139,250,.13) 55%,rgba(244,114,182,.10));border-color:rgba(34,211,238,.4)}
+  .repo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+  .repo-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);color:var(--accent);flex:none}
+  .project-card:nth-child(2) .repo-icon{color:var(--accent-2)} .project-card:nth-child(3) .repo-icon{color:var(--accent-4)}
+  .project-card:nth-child(4) .repo-icon{color:var(--accent-3)} .project-card:nth-child(5) .repo-icon{color:var(--accent-2)}
+  .project-card:nth-child(6) .repo-icon{color:var(--accent-4)}
+  .repo-badge{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(34,211,238,.45);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .repo-badge.plain{color:var(--faint);border-color:var(--line)}
+  .project-card h3{font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:600;margin:0 0 9px;letter-spacing:-.01em;line-height:1.35;word-break:break-word}
+  .project-card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+  .project-card .tags{margin-top:16px}
+  .repo-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;font-weight:700}
+  .repo-lang{color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+  .lang-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+  .lang-dot.tf{background:#7b42bc}.lang-dot.rb{background:#cc342d}.lang-dot.html{background:#e34c26}
+  .view-repo{color:var(--accent);white-space:nowrap;transition:transform .2s}
+  .project-card:hover .view-repo{transform:translateX(3px)}
+  .more-projects{margin:28px 0 0;text-align:center}
+  .more-projects a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;color:var(--text);border:1px solid var(--line);background:var(--surface);padding:12px 24px;border-radius:999px;transition:transform .2s,background .2s,border-color .2s;min-height:48px}
+  .more-projects a:hover{transform:translateY(-2px);background:var(--surface-2);border-color:rgba(34,211,238,.5);color:var(--accent)}
+  @media (max-width:960px){.projects-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.projects-grid{grid-template-columns:1fr}.profile-id .name{font-size:22px}}
+
+  /* experience */
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent-2),var(--accent-4));opacity:.55;border-radius:2px}
+  .role{position:relative;margin-bottom:16px}
+  .role::before{content:"";position:absolute;left:-34px;top:30px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 5px var(--chip);z-index:1}
+  .role:nth-child(2)::before{border-color:var(--accent-2)} .role:nth-child(3)::before{border-color:var(--accent-4)} .role:nth-child(4)::before{border-color:var(--accent-3)}
+  details.role-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(10px);overflow:hidden;transition:border-color .25s}
+  details.role-card:hover{border-color:rgba(167,139,250,.5)}
+  details.role-card summary{list-style:none;cursor:pointer;padding:26px 28px;display:flex;gap:18px;align-items:flex-start}
+  details.role-card summary::-webkit-details-marker{display:none}
+  .role-head{flex:1;min-width:0}
+  .role-head h3{font-family:Sora,sans-serif;font-size:20px;margin:0 0 4px;letter-spacing:-.01em;line-height:1.32}
+  .role-org{color:var(--accent);font-weight:700;font-size:15px}
+  .role-loc{color:var(--faint);font-size:14px}
+  .date-pill{flex:none;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--chip);padding:7px 13px;border-radius:999px;white-space:nowrap;margin-top:2px}
+  .date-pill.now{color:var(--accent-3);border-color:rgba(52,211,153,.45)}
+  .chev{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:transform .3s;margin-top:2px}
+  details[open] .chev{transform:rotate(180deg)}
+  .role-body{padding:0 28px 28px;border-top:1px solid var(--line);margin:0 0;padding-top:20px}
+  .role-body ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+  .role-body li{color:var(--muted);font-size:15px;padding-left:24px;position:relative}
+  .role-body li::before{content:"▸";position:absolute;left:2px;color:var(--accent);font-weight:700}
+  .role-body li strong{color:var(--text)}
+
+  /* certs + education */
+  .cert-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:start}
+  .cert-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cert{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
+  .cert:hover{transform:translateY(-3px);border-color:rgba(52,211,153,.5)}
+  .cert .badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);color:var(--accent-3);margin-bottom:15px}
+  .cert:nth-child(2) .badge{color:var(--accent)} .cert:nth-child(3) .badge{color:var(--accent-2)} .cert:nth-child(4) .badge{color:var(--accent-4)}
+  .cert h3{font-family:Sora,sans-serif;font-size:16.5px;margin:0 0 4px;line-height:1.4}
+  .cert p{margin:0;color:var(--faint);font-size:13.5px;font-weight:600}
+  .cert-group-label{display:flex;align-items:center;gap:12px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .cert-group-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .cert-group-label.expired-label{margin-top:30px;color:var(--faint)}
+  .cert-group-label .count{color:var(--accent-3);letter-spacing:0}
+  .cert-group-label.expired-label .count{color:var(--faint)}
+  .cert-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+  .cert-top .badge{margin-bottom:0;font-family:Sora,sans-serif;font-weight:800;font-size:15px;letter-spacing:.01em}
+  .cert .badge.mark-google{color:#f59e0b}.cert .badge.mark-github{color:var(--text)}
+  .cert .badge.mark-ms{color:#38bdf8}.cert .badge.mark-db{color:#f87171}
+  .cert .badge.mark-aws{color:#fb923c;font-size:13px}.cert .badge.mark-scrum{color:var(--accent-2);font-size:13px}
+  .status-chip{flex:none;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid rgba(52,211,153,.5);color:var(--accent-3);background:rgba(52,211,153,.08);text-align:center;line-height:1.35}
+  .status-chip.no-expiry{border-color:rgba(34,211,238,.45);color:var(--accent);background:rgba(34,211,238,.07)}
+  .status-chip.expired-chip{border-color:var(--line);color:var(--faint);background:var(--chip)}
+  .cert .issuer{color:var(--muted);font-size:14px}
+  .cert .dates{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;font-weight:600}
+  .cert .cert-skill{margin-top:12px}
+  .cert.featured-cert{grid-column:span 2;background:linear-gradient(150deg,rgba(245,158,11,.14),rgba(34,211,238,.10) 55%,rgba(167,139,250,.14));border-color:rgba(245,158,11,.45);padding:28px}
+  .cert.featured-cert h3{font-size:22px;letter-spacing:-.01em}
+  .cert.featured-cert .badge{width:54px;height:54px;border-radius:16px;font-size:24px;background:rgba(255,255,255,.9);border-color:transparent}
+  .cert.featured-cert .issuer{font-size:15px}
+  .cert.expired-cert{background:transparent;opacity:.82}
+  .cert.expired-cert:hover{border-color:var(--line)}
+  .cert.expired-cert .badge{color:var(--faint)}
+  .cert.expired-cert h3{color:var(--muted)}
+  .cert-side{display:grid;gap:14px;align-content:start}
+  .cert-summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;backdrop-filter:blur(10px)}
+  .cert-summary .mono{display:block;margin-bottom:16px}
+  .cert-summary dl{margin:0;display:grid;gap:14px}
+  .cert-summary dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:13px}
+  .cert-summary dl>div:last-of-type{border-bottom:0;padding-bottom:0}
+  .cert-summary dt{color:var(--muted);font-size:14px;font-weight:600}
+  .cert-summary dd{margin:0;font-family:Sora,sans-serif;font-size:26px;font-weight:800;line-height:1}
+  .cert-summary p{margin:18px 0 0;color:var(--faint);font-size:13.5px}
+  .cert-summary a{color:var(--accent);font-weight:700;text-decoration:none}
+  .cert-summary a:hover{text-decoration:underline}
+  @media (max-width:620px){.cert.featured-cert{grid-column:span 1;padding:24px}.cert-top{flex-wrap:wrap}}
+  .edu{background:linear-gradient(155deg,rgba(34,211,238,.14),rgba(167,139,250,.14));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .edu .mono{margin-bottom:14px;display:block}
+  .edu h3{font-family:Sora,sans-serif;font-size:22px;margin:0 0 8px;line-height:1.3}
+  .edu p{margin:0 0 4px;color:var(--muted);font-size:15px}
+  .edu .year{font-family:Sora,sans-serif;font-weight:800;font-size:34px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:16px}
+  .edu-insead h3{font-size:30px;letter-spacing:.05em;margin-bottom:0}
+
+  /* contact */
+  .contact-panel{position:relative;border-radius:28px;padding:1px;background:linear-gradient(130deg,rgba(34,211,238,.7),rgba(167,139,250,.55),rgba(244,114,182,.55));box-shadow:var(--shadow);margin-bottom:10px}
+  .contact-inner{background:color-mix(in srgb,var(--bg-2) 90%,transparent);border-radius:27px;padding:clamp(34px,6vw,60px);text-align:center}
+  [data-theme="light"] .contact-inner{background:rgba(255,255,255,.94)}
+  .contact-inner h2{font-family:Sora,sans-serif;font-size:clamp(30px,5vw,48px);letter-spacing:-.024em;margin:0 0 14px;line-height:1.12}
+  .contact-inner h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .contact-inner p{color:var(--muted);max-width:38em;margin:0 auto 30px}
+  .contact-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .contact-email{margin-top:24px;font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--faint)}
+  footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;border-top:1px solid var(--line);margin-top:70px}
+  footer a{color:var(--muted);text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--accent)}
+
+  #toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--text);color:var(--bg);font-weight:700;font-size:14.5px;padding:13px 24px;border-radius:999px;box-shadow:var(--shadow);z-index:150;opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s;pointer-events:none;max-width:92vw;text-align:center}
+  #toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:52px}
+    .hero-portrait{display:block}
+    .stats{grid-template-columns:1fr 1fr}
+    .span3,.span2{grid-column:span 6}
+    .skills-grid,.cert-grid{grid-template-columns:1fr}
+    .sec-head p{margin-left:0}
+  }
+  @media (max-width:620px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .brand span{display:none}
+    .nav-pill{gap:4px;padding:8px 10px;border-radius:26px;justify-content:flex-start}
+    .brand{margin-right:auto}
+    .nav-pill nav{order:3;flex-basis:100%;justify-content:space-between}
+    .nav-pill nav a{padding:8px 8px;font-size:13px}
+    .nav-pill nav a[href="#certifications"],.nav-pill nav a[href="#impact"],.nav-pill nav a[href="#about"]{display:none}
+    .pdf-btn{padding:0 13px}
+    .hero{padding-top:36px}
+    .hero-portrait .avatar-wrap{width:128px;height:128px}
+    .avatar-wrap{width:132px;height:132px}
+    .about-photo{gap:15px}
+    .about-photo .avatar-wrap{width:84px;height:84px}
+    .stats{grid-template-columns:1fr 1fr;gap:10px}
+    .stat{padding:19px 17px}
+    section{padding-top:64px}
+    .cert-list{grid-template-columns:1fr}
+    .timeline{padding-left:26px}
+    .role::before{left:-26px;width:16px;height:16px;top:28px}
+    .timeline::before{left:7px}
+    details.role-card summary{padding:22px 20px;flex-wrap:wrap;row-gap:12px}
+    .role-head{flex-basis:100%}
+    .chev{margin-left:auto}
+    .role-body{padding:18px 20px 24px}
+    .node small{font-size:9.5px}
+    .node .ball{width:38px;height:38px}
+    .pipe-line{flex-basis:12px}
+    .meta{grid-template-columns:1fr 1fr}
+    .card,.skill-group{padding:23px}
+    footer{justify-content:center;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+    .reveal{transform:none}
+    .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+  }
+  @media print{
+    :root{--bg:#fff;--bg-2:#fff;--surface:#fff;--surface-2:#f4f6fb;--text:#0b1226;--muted:#33415c;--faint:#5a6a86;--line:#d5dbe8;--chip:#eef2fa;--nav:#fff;--shadow:none}
+    body{background:#fff;font-size:13px}
+    .bg,#progress,header.nav,.ticker,.filters,.skills-count,#toast,.hero-ctas,.hero-links,.contact-ctas,.chev{display:none !important}
+    .hero{grid-template-columns:1fr;padding:10px 0 20px;gap:22px}
+    h1{font-size:38px}
+    section{padding:30px 0 0}
+    .reveal{transform:none !important}
+    .card,.stat,.skill-group,.cert,.edu,details.role-card,.focus-inner,.contact-inner{break-inside:avoid;box-shadow:none}
+    .bento,.skills-grid,.cert-grid,.projects-grid,.about-grid{grid-template-columns:1fr 1fr}
+    .project-card{break-inside:avoid;box-shadow:none}
+    .span3,.span2,.span6{grid-column:span 2}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    a{text-decoration:none}
+    footer{margin-top:30px}
+  }
+</style>
 </head>
 <body>
-    <body>
-    <div class="logo-panel left">
-        <svg id="logo-aws" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 57">
-            <path fill="#e78b3f" d="M52 47.9c-7.1 0-13-5.1-14.4-12.7 10.7-.3 23.3-4.5 32.8-10-2.3 10.5-12.1 19-18.4 22.7zm-39.5-3.4c-1.6-.4-3.3-.6-5.1-.6-3.8 0-6.9 5.1-7.6 11.8-1.5-.7-2-2.2-2.3-3.9-.98-6.9 2.7-11.7 7-21 1.8-2.5 5.3-3.9 8.8-2.4-.5 2.7-.8 3.3-.9 4.4-.3 3-.4 6-.4 9.5zM15.4 48.1c-3 0-3.6-2.3-3.6-2.7a.8.8 0 0 1 .6-.6c.2 0 .3 0 .5 0zm52.6 6.2c-1.8 0-3.6.4-5.4 1.1-.3-2.5-.6-5.1-.9-7.8-1 6.8-4.5 11.1-8.7 16.3-2.1 2.4-3.9 3.8-4.7 4.7-.7.8-.9 1.7-.8 3 .1 1.3.7 2.5 1.6 3.2 2.2 1.6 6.4-.7 11.6-9.6-1.5 2.4-2.4 3.8-2.4 4.8-.1.7.2 1.4.7 2.1 1.3 1.8 3.3-.7 5.7-7.2.4-.8.6-1.6.7-2.4.5-2.3.8-4.5.8-6.9.9-2.5-.4-5-1.8-7.4-.1.4-.2.9-.3 1.3-.5 1.6-1.7 2.5-3.3 2.5zm7.4-45.9c.8.2 1.8.4 3.1.4.5 0 .9-.1 1.4-.1.7-.1 1.4-.1 2.1-.2 4.1-.5 7.6-4.2 7.8-10.3.2-5.1-2.6-10.3-7.7-11.3-.6-.1-1.2-.1-1.9-.1-5-.1-9.6 3.8-10.4 8.5-1.7 9-4.5 15.6-12.3 19.5-.5 1.8-1.4 3.4-3.2 4.7-2.6 1.8-5.9 2.8-9.6 2.8-9.9 0-18-7.2-18.8-16.5-.4-5.1-1.1-9.7-2.2-13.9-.6-2.3-1.1-3.8-1.9-4.2-.9-.4-2-.5-3.6-.6-1.8-.1-2.4-.1-3-.1-1.9 0-3.9.3-6.5 1.2-2.2 1.5-3.7 3.7-4.8 5.8-.3.5-.7 1.1-1.1 1.9-1 2-1.9 4.1-2.6 6.2-.9.5-1.7 1-2.4 1.7-1.7 2-1.9 4.4-.6 6.8.4 1.6 1.5 2.8 3.2 3.6.9.4 1.7.7 2.4 1.1 1.1 1.1 2.3 2.1 3.7 3.5 3.4 3.5 6.2 5.9 8.8 6.5 3.4.8 5.7 2.8 8.7 7l6.5-1.4c-1.8-3.4-3.4-6.7-6-9.7-4.6-6.6-13.5-9-21.6-8.6-1.4 0-2.7 0-3.5.2-.8.1-1.8.1-2.7.2-2.2.3-4.2.8-6.2 1.5-.8.5-1.7.9-2.3 1.5-.9 1.1-1.4 2.3-1.6 3.7-.1.7-.1 1.4-.1 2.3-.1 1.2-.2 2.4-.2 3.6-.7 2.4-1.1 3.7-1.9 4.6-.9 1.1-2.5 1.7-4.3 1.8-5.4.2-9.1-.4-13.3-2-.8-.3-1.6-.6-3.2-1.1-1.4-.3-2.4-.7-3.1-.8-.6-.1-1.5-.3-2.3-.3-1.3 0-2.4.2-3.5.7-.7.3-1.1.7-1.5 1.1-.5.4-1.5 1-2.4 1.3-1.6.5-3.3.4-4.7-.4-2.3-1.5-4.2-5-4.5-8.7-.2-2.9-.7-5.7-1.7-9.6-.6-3.3-1.1-6.4-1.5-9.8-.4-3.5-.8-6.6-1.4-9.9-.6-2.8-1.4-5.5-2.2-8.1-.5-1.8-1.1-3.4-1.8-4.8-1.5-3.5-3.2-5.2-5.5-4.7-2.4.5-3.4 3.3-2.6 6.1.2.7.7 1.3 1.3 1.8.7.4 1.4.8 2.1 1.1.7.3 1.1.7 1.5 1.1 1.2.8 1.8 1.4 2.2 2.4.6.4 1.4.9 2.1 1.6.7.7 1.3 1.4 1.7 2.3 3.7 5.2 8.4 7.7 13.7 7.8 4.7.2 8.8-1.8 13-5.5 2.4-2.1 4.4-5.1 5.8-8.9.4-1.1.7-2.1 1-3.1 1.4-4.7 3-8.3 5-12.6-.5 3.1-1.2 5.8-2.1 8.5zm24.6-19.5c-6.3-1.2-12.1-2.9-17-5.4-3.9-2.1-7-5.1-8.8-8.5-1.2-2.3-1.7-4.6-1.6-6.7.1-3 1.7-6.6 4.8-10.8 1.8-2.6 4.5-5.7 8.3-9.3 1.7-1.6 3.1-2.8 4.3-3.6 1.4-1 1.4-1.6 0-2.5-1.6-1.1-4.1-2.2-6.8-3-.8-.3-1.7-.7-2.4-1-1.4-.5-2.7-1.1-4.1-1.7-1.9-.8-3.8-2-5.4-3.7s-2.7-3.8-2.7-6.2c-.1-2.2 1-4.1 3-5.3 1-.6 2.1-1.2 3.3-1.8 1.1-.6 2.1-1.1 2.6-1.5 2-.9 2.7-1.1 3.7-1.1 1.2 0 2.4.3 3.4.8 1.5.7 2.3 1.7 2.6 2.7.3 1.2.1 2.4-.6 4.3-1.8 4.3-4.5 10-6.6 15.4-.7 1.8-1.3 3.4-1.7 4.5-.3-2.2-.5-4.4-.6-6.6-.1-2.7-.3-5.1-.9-7.7-.9-3.4-1.8-6.3-2.6-8.6-.6-1.8-1.2-3.1-2-3.7-.6-.4-1.3-.8-2.2-1.2-3.1-1.3-6.9-1.8-10.6-1.5-3.3.3-6.1 1.5-8.6 3.8-3 2-4.6 5.3-4.3 9 .2 3.4 1.6 6.9 4 9.8 1.9 2.2 4.1 3.7 6.8 4.4 6.3 1.8 11.9 2.3 16.3 1.6 4.2-.6 8.3-2.6 10.7-5.7zm-32.7-2.6c-1.6-.4-3.3-.6-5.1-.6-4.9 0-8.8 4.2-10.5 9.6-.5.5-1.5 1.8-1.9 2.8-.4.9-.7 1.8-.8 2.7-.4 2.2-.7 4.6-.6 7.1.1 2.6.7 5.3 1.5 8.2 2.1 7.7 6.1 13.8 9.4 19.3-2.1 1.4-3.9 2.3-5.5 2.7-4.3 1.1-8.4-1.1-12.2-5-9.1-9.4-9-24.8.2-34.1l.1-.1Z"/>
-        </svg>
-        <svg id="logo-azure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 98">
-            <path fill="#00adef" d="M7.1 73.7l25.8-14.9L54.6 74 16 89.3zM28.4 11.6L5.5 27.2v30.5l22.9 13.2V34.8zm45.8-3.6L51.7 29.3l17.7-10.2zm4.4 11.1l15.8 9.3-15.7 9.1h-.11zm-27.1 23.8L39.8 18.6l22-12.6zm24.7 26.9l-28.7-16.6h-.1v33.1l28.8 16.6zM42.3 79.1l-20.9-11.9-1.2-.7v-14.9l7.4-4.3v19.6l14.7 8.5zM41.1 35.3l13.8 8l2.9-1.5v-14.6l-12.1-6.9-1.1-.6zm.4 47.9l16.4-9.3 1.9-1.1v-9.1l-17.8 10.1-1.3.7zm-1.2-15.9l16.5 9.5 1.2.7-2.4 1.4-16.3-9.3z"/>
-        </svg>
-        <svg id="logo-k8s" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76">
-            <path fill="#326ce5" d="M38 0a38 38 0 1 0 0 76L38 44C28.1 44 20 35.9 20 26s8.1-18 18-18c9.9 0 18 8.1 7.9 17 8.4 0 18.1.6 17.1 9.7 0 0 1.9 9.4 2 12.1L38 38m18.4 18.5l-8.7 5-9.7-2.5-9.3 4.8c4.7-2.2 8.4-5 11.2-7.8zm-15.3-18.5c-3.4-3.4-6.8-7-9.9-9.9L13.9 41a15.3 15.3 0 0 0-.5 4.6l.6 11.3-9.7-5.5h-.1l-3.8 2.2a2.6 2.6 0 0 0 .9 3.4c.2.3.6.5 3.8 3.8L38 78c15.7 0 27.5-12 27.5-27.5l.1-19.2L38 17.9Z"/>
-        </svg>
-        <!--<svg id="logo-docker" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 63.97">
-            <path fill="#2496ed" d="M59.84,43.58a2.68,2.68,0,0,0-2.17-2.66H6.29a2.68,2.68,0,0,0-2.17,2.66V58.17a2.68,2.68,0,0,0,2.17,2.66H57.67a2.68,2.68,0,0,0,2.17-2.66Z"/><path fill="#fff" d="M57.8,38.5H6.2A2.31,2.31,0,0,0,3.89,40.8V58.1A2.31,2.31,0,0,0,6.2,60.4H57.8a2.31,2.31,0,0,0,2.31-2.31V40.8A2.31,2.31,0,0,0,57.8,38.5Zm-8.1,15.31H42.69V46.31H49.7Zm-11.21,0H31.48V46.31H38.5Zm-11.21,0H20.27V46.31H27.36ZM17.19,50h6.09v-3.69H17.19Zm30.49,0h6.09v-3.69H47.68Zm-15.25,0h6.09v-3.69H32.42ZM55.6,50H52.48v-3.69h3.12Zm-41.28,0H11.19v-3.69h3.12ZM40.48,50h6.09v-3.69H40.48Z"/><path fill="#2496ed" d="M47.44,25.89a2.68,2.68,0,0,0-2.17-2.66H18.73a2.68,2.68,0,0,0-2.17,2.66V37.9a2.68,2.68,0,0,0,2.17,2.66H45.27a2.68,2.68,0,0,0,2.17-2.66Z"/><path fill="#fff" d="M45.37,20.8H18.63a2.
-        </svg>-->
-    </div>
+<div class="bg" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
 
-    <div class="logo-panel right">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91 95">
-            <path d="M57.2 29.6c0-2.1-1.5-3.6-3.6-3.6-2.1 0-3.6 1.5-3.6 3.6 0 2.1 1.5 3.6 3.6 3.6 2.1 0 3.6-1.5 3.6-3.6zM18.5 41.3c1.6-.9 3.4-.4 4.4.5 0 0 6.6 6.7 7.3 7.4 1.2 1.2 1.6 3.1 1 4.9-.6 1.8-1.8 3.2-3.6 4.1-2.1 1.1-4.5 1.1-6.7.1-3.6-1.7-5.7-5.4-5.1-9.8.5-4.3 3.7-7.3 7.7-7.4zm-7.7-.5c.4-.1.7-.1 1.1-.1a5.8 5.8 0 0 1 4-.6l2.6-.5 5.6-.9c2.8-.5 5-2.6 5.9-5.4 6.3-19.4-3.3-29.8-14.3-29.9-11.3-.1-16.5 11.9-14.6 23.5.5 2.9 1.6 5.5 3.3 7.7-1.2 2.5-1.6 4.8-1.5 7.6.2 3.6 1.8 5.8 4.4 6.6 2.3.7 4.8-.1 6.8-1.9-2.1.9-4.2 1.5-6.4 1.8-1.2.3-2.4.4-3.4.4-.9 0-1.9-.1-2.7-.4-5-1.7-8.6-5.8-9.6-10.8-.6-3.3-.4-5.1 1.1-8zM45.2 63.4c.8.3 1.5.7 2.3 1.1 1.9 1 4 1.7 6.1 1.4 4-.5 7.3-2.9 8.5-3.8 2.4-1.5 3.6-4.3 3.8-6.9.2-2.8-.7-5.2-2.4-7-2-2.1-4.4-4-6.9-5.6-.9-.5-1.8-1.2-2.8-2.1-3.5-2.6-6.6-4.8-8.9-7.2-4.6-4.7-8.8-10.7-10.8-15.8-.8-2.1-1.3-4.4-1.4-6.8-.1-2.4-.1-4.8.2-7.3.6-4.3 2.4-8.7 5.5-11.5 2-1.7 4.2-2.9 3.4-5.6-1-3.8-1.7-8.1 3.7-12.5 1.7-1.4 3.3-2.5 5.1-3.3 1.6-.8 3.6-1.1 5.8-1.1 3.6.1 6.5 6.6 6.4 8.6-.1 2.4-.7 4.4-1.5 5.6-.6 1-2.4 2.4-6.2 5.5-5.2 4.4-9.7 8.3-12.8 12.7-2.3 3.1-3.7 6.5-4.2 9.6-.3 2.1-.3 3.6.2 5.2.4 1.2 1.1 2.1 2.2 3.1 1.4.9 2.9 1.5 4.4 1.9-1.5-.8-3-1.9-4-2.6-.6-.5-1.4-1.1-2.1-1.8-.8-.8-1.3-1.8-1.4-2.9-.1-1.5.1-2.6.7-3.4.3-.6.9-1.2 1.5-1.6 1-.5 1.6-1 2.1-1.7 1-1.3 1.3-3.4.7-6.1l-4.9.9c-.5-.9-.9-1.5-1.3-2-.3-.4-.7-.8-1.1-1.1-1-1.2-2.2-1.7-4.1-1.1-2 .5-3.2 2.1-3.8 4.8-.8 3.3-.9 6.8-.3 11.5.9 10.3 5.4 19.9 15 26.4-1.5 1.6-3.3 2.8-5.4 3.4-3.1.8-5.4-.3-7.9-2.7l1.7-.6zm-2-63.3c-.4-.1-.7-.1-.9-.1-1.9 0-3.6.7-5.1 1.8-3 2.4-3.8 5.7-3.5 9 .5 5.5 5 10.2 10.7 12.5 1.3.5 2.5.7 3.6.7.9 0 2.6-.3 4.8-1.5 3.1-1.6 5.4-3.8 7.1-6.4-.9-.8-2.2-1.7-3.4-2.7-.5-.4-.9-.8-1.2-1.3-1.7-2.5-3.6-5.2-5.4-7.9zm14.7-5.4c.9-.5 1.6-1.1 2.2-2.3 1.7-4 2.8-7.3 4.6-10.8.8-1.6 1.6-3.4 2.6-5.3 1.6-3.5 3.1-7 4.6-10.5zm22.5-8.8c-.6 4.1-1.6 6.7-3.4 7.7-.8.5-1.8.9-2.9 1.1-.9.1-1.7.1-2.4.18-2.4.1-4.9-.5-7.5-1.7-2.4-1.1-4.5-2.4-6.5-3.9-.2-.1-.4-.2-.6-.4-.2-.1-.3-.3-.5-.4-7.4-6.2-15.4-15.6-18.9-24.5-1.2-3.1-1.8-6.4-1.2-9.6.7-3.2 1.9-5.6 4-8.7 2.4-3 5.3-5.1 8.5-6.2 2.9-1 1.9-.2 3.5 1.6 2.1 2.4 3.7 3.4 4 6.1.3 2.6 0 4.9-1.5 7-.7.7-1.7 1.5-3.3 2.8-2.4 2.2-4.2 3.9-6.3 5.1-1.3.7-2.2 1.3-2.8 2-.5.6-.8 1.4-.4 2.4.4 1.2 2.1 2.8 4.3 4.4 7.4 5.4 16.9 7.5 26 6.1z"/>
-        </svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91 95">
-            <path d="M35.5 27.9c8.2-29.2 31.9-34 47-25.1 5.1 2.9 8.6 7.9 7.9 9.5-.8 1.7-5.1 2.8-8.8 3-7.2.3-13.9-2.9-18.8-7.9-.9-.9-1.6-.9-3.1-.3-1.3.7-2.5 1.3-3.9 1.5l.5 3-1.1 1-.2-1.3c-1.3-.4-2.5-.7-3.7-.8-2.4-.2-4.6.4-6.7 1.1-2.1.7-4.3 1.3-5.8 5.3-2.6 6.6-2.5 24.1 2 32.7 3.5 5.7 9.3 7.9 14.7 9.1-1.1-5.7-.4-10.2 1.1-14.3.4-1 1.2-1.8 2.4-2.1 1-.3 2.3-.5 3.6-.7l1.8-.4-2.2-2c-.9-.9-2.1-1.8-3.4-2.6-2.7-1.6-5.6-2-7.7-.9-2.4 1.2-3.6 2.5-4.7 4.1-1.2 1.7-1.7 3.6-1.6 5.5.1 2.6 1.2 4.4 3.2 5.7 1.9 1.3 4.2 1.5 6.2.8 2-.6 3.7-1.4 5-4-.9-1.1-1.8-2.2-2.8-2.4-2.7-.6-5.1-.4-7.2.4-4.1 1.7-6.2 4.4-6.4 7.9-.2 3.6 1.5 7.2 5 9.8 3.3 2.6 8.5 2.7 12.4.7 2-.9 3.8-2.6 5.3-5.1 4-7 7.8-15.5 10.8-24.6zm-6-25.5c5.5 3.3 10.8 6.6 14.7 10.2 5.5 5.1 9 12.6 8.8 21.8-.2 11.2-7.3 17.6-14.4 21.9-4.8 2.7-12.9 1.5-22.8-6.4-7.2-5.7-12.8-14.2-15.2-23.9-.7-3.4-1.5-7-.5-10.6 1.8-6.8 6.9-12.6 13.7-19.3 2.5-2.4 5-4.7 7.1-5.1 2.2-.4 4.4-.4 6.5-.2.6.1 1.3.3 2.1.6 1.1.5 1.9 1.3 2.3 2.5.4 1.2.1 2.4-.8 3.3-.9.9-2.5 2.1-4.7 3.5-4.6 2.9-9.3 5.9-13.6 8.9-3.2 2.4-5.6 3.4-7.9 3.3-1.5-.1-2.6-.6-3.5-1.5-.9-.9-1.5-2.4-1.7-4.4-.5-5.4.8-11.5 3.6-16.8 2.5-4.6 5.5-7.7 8.6-9.9 1-.8 2.2-1.6 3-2.7-2.3-.6-4.3-1.4-5.8-2.2-2.1-1.2-4.4-2.4-6.8-4.7-.4-.4-.7-.8-1-1.2-2.6-3.2-4.3-6-6.2-9.6-1.5-3.3-2.9-5.9-4.3-7.7-1.7-2.3-3.1-3.9-3.8-4.7-.9-1-1.6-1.4-2.9-1.1-1.9.5-3 1.3-3.5 2.4-.7 1.4-1.1 3-1.5 2.5-.3-.4-.6-.9-.7-1.5-.1-.9.3-1.8 1.1-2.4 1.4-1.1 3.2-1.6 5.2-1.7 1.2 0 2.3.1 3.3.3 5.5.7 10.3 2.9 15.3 5.8 4.3 2.5 10 3.4 15.6 2.5 3.8-.6 7-3.1 9.6-6.2zm1.3 19.4c-.2-.5-.4-.8-.7-1.1-.8-.5-1.7-.8-2.7-.8-3.1 0-5.7 1.7-7 4-1.8 2.5-3 5.3-3.6 8.2-.5.5-.8 1.2-.8 1.7-.1 2 0 3.4.9 3.9 2.8 2.9 2.7 2.5-5.1-5.5-2.2-2.2-4.4-4.6-6.6-6.8-1.5-1.5-3.5-3-5.7-4.2-1.8-1-1.5-3.3-.6-4.4.9-1.1 2.6-2 4.8-2.6 1.5-.5 3.1-.7 4.7-.7 2.5.1 4.8.7 6.9 1.7-.5.4-1.1.8-1.7 1.3-2.3 1.7-4.3 3.4-6.2 5-5.9 5.1-9.8 9.9-12.2 15.2-.3.8-.4 1.7-.4 2.6.1 1.6.7 2.6 1.8 3.3 1.3.7 2.7.7 4.2.4 2-.4 3.9-1.2 5.5-2.3zm-3.6-11.8c.7-1.1 1.5-2.7 2.2-4.4.8-1.7 1.5-3.6 2.1-5.6-1.6 3-3.1 5.9-4.2 8.6-.6 1.6-1.3 3.1-2.1 3.4zm5.5 1.1c1.1-.6 2.3-1.4 3.3-2.4-1.9-1.2-3.6-2.2-5.1-3.1-1.5-.9-2.8-.8-3.8.3-.5.5-.8 1.3-.8 2.1 0 .8.2 1.5.6 2.2.2.3.4.5.5.7.5.4.9.8 1.3 1.2zm-15.2-3.3c.5-.7.9-1.2 1.2-1.3.2 0 .5-.2.8-.2 1.2 0 2.7.5 3.7 1.5 1.3 1.3 2.3 3.1 2.7 5.7-6.3-.9-13.5-4.6-17.4-11-9.6-15.5-11.3-39.3-3.4-56.4 7.8-8.8 15.9-10.3 22.7-11.8 7.5-1.6 9.6-.2 8.6-.6-3.2-1.5-5.9-4.8-6.7-8.5-.6-2.8 1-5.5 4-2.3 1.1.9 1.8 1.8 2.6 2.7.7.8 1.3 1.7 1.8 2.9.8 1.9 7.6 3.9 9.9 2.7 2.4-1.2 3.6-3.5 3.8-6.3.1-3.2-.6-6.4-2.1-9.5-1.7-3.4-4-5.4-7.4-5.5-3.3-.1-5.9.7-8 3-4.3 4.6-6.6 10.6-6.8 16.4-.2 5.5 1.6 10.6 4.3 15.4-1.5-.1-3-.2-4.6-.6-2.1-.4-4.4-1.3-6-2.9z"/>
-        </svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76">
-            <path d="M38 0a38 38 0 1 0 0 76L38 44C28.1 44 20 35.9 20 26s8.1-18 18-18c9.9 0 18 8.1 7.9 17 8.4 0 18.1.6 17.1 9.7 0 0 1.9 9.4 2 12.1L38 38m18.4 18.5l-8.7 5-9.7-2.5-9.3 4.8c4.7-2.2 8.4-5 11.2-7.8zm-15.3-18.5c-3.4-3.4-6.8-7-9.9-9.9L13.9 41a15.3 15.3 0 0 0-.5 4.6l.6 11.3-9.7-5.5h-.1l-3.8 2.2a2.6 2.6 0 0 0 .9 3.4c.2.3.6.5 3.8 3.8L38 78c15.7 0 27.5-12 27.5-27.5l.1-19.2L38 17.9Z"/>
-        </svg>
-    </div>
-    
-    <div id="resumecontainer" class="container">
-        <div class="row">
-            <div class="col-sm-3 sidebar">
-                <div class="flip-container vertical">
-                    <div class="flipper">
-                        <div class="front"></div>
-                        <div class="back">
-                            <a href="mailto:ssasidaran86@gmail.com">ssasidaran86@gmail.com</a>
-                            <br>
-                            <em>Full Stack Developer</em>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact_container text-center">
-                    <span class="highlights"><em>Contact</em></span>
-                    <p>Ph: +91 9994274156</p>
-                    <p>Mo: +61 431812347</p>
-                </div>
-                <div class="skill_container">
-                    <span class="highlights"><em>Skills</em></span>
-                    <ul class="list-unstyled skills">
-                        <li>Ruby on Rails</li>
-                        <li>Golang</li>
-                        <li>Python</li>
-                        <li>Pyspark</li>
-                        <li>Azure Synapse, Azure Stack</li>
-                        <li>Terraform, Ansible</li>
-                        <li>AWS Architect</li>
-                        <li>Postgres, MySQL, Oracle</li>
-                        <li>Stored Procedures</li>
-                        <li>Sunspost Solr, Redis, Memcached</li>
-                        <li>GIT, CVS, SVN</li>
-                        <li>AWS, RHEL, Ubuntu servers</li>
-                        <li>HAPROXY</li>
-                        <li>Sublime, Aptana, VSCode</li>
-                        <li>HTML, CSS, Twitter bootstrap</li>
-                    </ul>
-                </div>
-            </div>
+<header class="nav">
+  <div class="nav-pill">
+    <a class="brand" href="#top" aria-label="Sasidaran Sudhakaran — back to top"><span class="mark" aria-hidden="true">SS<img src="https://raw.githubusercontent.com/sasidaran/sasidaran.github.io/master/sasi%20passport%20size%20photo_1.jpg" alt="" width="38" height="38" data-avatar loading="lazy" decoding="async" /></span><span>Sasidaran</span></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#impact">Impact</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Toggle theme">☀</button>
+    <button class="pdf-btn" id="downloadBtn" type="button" title="Download this page as a single HTML file for GitHub Pages">Download</button>
+  </div>
+</header>
 
-            <div class="col-sm-9 custom main-content" id="content">
-                <h1 class="main-heading">
-                    <em>S.Sasidaran</em>
-                    <ul class="list-unstyled stacked unstyled socialIconBig pull-right">
-                        <li><a href="https://www.facebook.com/sasidarans2" target="_blank"><img src="public/images/facebook.png" alt="Facebook"></a></li>
-                        <li><a href="https://twitter.com/sasidaran86" target="_blank"><img src="public/images/twitter.png" alt="Twitter"></a></li>
-                        <li><a href="https://in.linkedin.com/in/sasidarans" target="_blank"><img src="public/images/linked-in.png" alt="LinkedIn"></a></li>
-                    </ul>
-                </h1>
+<main class="wrap" id="top">
 
-                <div class="profile">
-                    <span class="highlights"><em>Profile</em></span>
-                    <p>
-                        At Tata Consultancy Services, my role as a <strong>Lead Data Engineer</strong> has involved the critical modernization of ING Australia’s data warehouse, transforming it into a decentralized Data Lake utilizing <strong>Azure Synapse Analytics</strong> and <strong>Databricks</strong>. This modernization has streamlined data management processes and significantly enhanced analytical capabilities, thereby supporting the client’s strategic objectives.
-                        <br><br>
-                        In my preceding position as a <strong>Technical Architect</strong>, I exhibited my expertise in designing robust full-stack API solutions and supervising <strong>DevOps</strong> processes. My focus on containerization and orchestration using <strong>ECS</strong>, <strong>EKS</strong>, and <strong>AKS</strong>, along with infrastructure management employing <strong>Terraform</strong> and <strong>Ansible</strong>, has enabled our team to deliver scalable enterprise applications that have reinforced the client’s technology ecosystem.
-                    </p>
-                </div>
-
-                <div class="experience">
-                    <span class="highlights"><em>Experience</em></span>
-                    
-                    <div class="job-entry">
-                        <h4>Consultant | Lead Data Engineer <span style="float: right; font-size: 0.8em; font-weight: normal; color: #aaa;">1 yr 5 mos</span></h4>
-                        <div class="job-details">Tata Consultancy Services | Full-Time | Sydney, New South Wales, Australia | On-site</div>
-                        <p>My role as a Lead Data Engineer has involved the critical modernization of ING Australia’s data warehouse, transforming it into a decentralized Data Lake utilizing Azure Synapse Analytics and Databricks (PySpark). This modernization has streamlined data management processes and significantly enhanced analytical capabilities, thereby supporting the client’s strategic objectives.</p>
-                        <div class="skills-list">Skills: Kafka · Function apps · Pyspark · Python · DevOps · Event hub · Banking · Powershell · Azure Data Factory</div>
-                    </div>
-
-                    <div class="job-entry">
-                        <h4>Associate Consultant | Lead Data Engineer <span style="float: right; font-size: 0.8em; font-weight: normal; color: #aaa;">1 yr 11 mos</span></h4>
-                        <div class="job-details">Tata Consultancy Services | On-site</div>
-                        <p>I was actively engaged in modernizing the legacy on-premises data warehouse solution, transitioning it to a decentralized Data Lake architecture. This transformation leverages Azure Synapse Analytics and Databricks to establish a cloud-native Big Data ecosystem. My duties included the development of automation workflows, the implementation of DevOps pipelines to streamline operations, and orchestrating the data ingestion, processing, and consumption using Azure Functions.</p>
-                        <div class="skills-list">Skills: Azure Data Lake · Kafka · Function apps · Pyspark · Python · ServiceNow · Azure DevOps · SQL server · Teradata · Python · Jira · Agile methodologies · Postgresql · Solr · Code Refactoring · Synapse · Azure Databricks · Resolving Issues · Azure Data Factory · Microsoft Azure</div>
-                    </div>
-
-                    <div class="job-entry">
-                        <h4>Associate Consultant | Technical Architect - Full Stack API and DevOps Lead <span style="float: right; font-size: 0.8em; font-weight: normal; color: #aaa;">2 yrs 6 mos</span></h4>
-                        <div class="job-details">Tata Consultancy Services | On-site | Client: Credit Suisse Bank</div>
-                        <p>My expertise in designing and deployment of robust enterprise applications within cloud environments such as AWS and Azure. My expertise includes using Elastic Container Service (ECS) and Elastic Kubernetes Service (EKS) to build scalable microservices and Azure, specifically on Azure, leveraging the capabilities of Docker and Kubernetes for containerization and orchestration. For infrastructure management, I utilized modern tools like Terraform for infrastructure as code and Ansible for configuration management. This proficiency has been pivotal in creating a streamlined development pipeline, ensuring scalability and efficiency in operations.</p>
-                        <div class="skills-list">Skills: Ruby on Rails · Microservices · Object-oriented applications · APIs · Postgresql · Red Hat Linux · Golang · Ansible · Go · Amazon Web Services (AWS) · Cloud Computing · ACR · ServiceNow · Requirements Analysis · Cyberark · Code Refactoring · Pyspark · Kubernetes · Git · Azure DevOps · Jira · Agile methodologies · Docker · Amazon ECS · Amazon EC2 · Resolving Issues · Azure Data Factory · Palo Alto Networks Prisma · API Development</div>
-                    </div>
-
-                    <div class="job-entry">
-                        <h4>Associate Consultant | Technical Architect- AWS, DevOps, Fullstack API <span style="float: right; font-size: 0.8em; font-weight: normal; color: #aaa;">1 yr 3 mos</span></h4>
-                        <div class="job-details">Tata Consultancy Services | On-site</div>
-                        <p>Successfully deployed web and API-based applications within an Azure containerized AKS (Azure Kubernetes Service) cluster. This involved close collaboration with multiple teams to ensure a seamless and effective deployment process. In addition, I fully automated the deployment of containerized applications by leveraging a Jenkins pipeline, integrating it with Git and Azure Container Registry. This automation process was further enhanced with Docker, Kubernetes, and Jfrog for effective container management and CI/CD practices.</p>
-                        <div class="skills-list">Skills: Ruby on Rails · Microservices · AWS · API Development · Postgresql · ServiceNow · Requirements Analysis · Terraform · Linux · Kubernetes · Amazon EKS · Docker · Amazon ECS · Git · Amazon EC2 · Resolving Issues · Palo Alto Networks Prisma</div>
-                    </div>
-                    
-                    <div class="job-entry">
-                        <h4>Assistant Consultant | Senior Technical Architect | Royal Bank of Canada <span style="float: right; font-size: 0.8em; font-weight: normal; color: #aaa;">May 2015 - Jan 2018 (2 yrs 9 mos)</span></h4>
-                        <div class="job-details">Tata Consultancy Services | Luxembourg · On-site</div>
-                        <p>Onsite lead and managed a 14-member offshore development team. To upgrade it to the Rails 5 stack from Rails 1,2,3 stack. To provide features and build multiple application functionalities requested by the client and provided tactical solutions.</p>
-                        <div class="skills-list">Skills: Oracle · Agile Methodologies · ServiceNow · PostgreSQL · Code Refactoring · Ruby on Rails · Git · Amazon EC2 · API Development</div>
-                    </div>
-
-                    <div class="job-entry">
-                        <h4>IT Analyst | Senior Developer <span style="float: right; font-size: 0.8em; font-weight: normal; color: #aaa;">Mar 2013 - Apr 2015 (2 yrs 2 mos)</span></h4>
-                        <div class="job-details">Greater Chennai Area</div>
-                        <p>Lead developer for internal Enterprise collaborative social networking platform. Customized the same app for multiple clients (Westpac, ING, SIAM Banks). System admin for On-Prem deployed applications.</p>
-                        <div class="skills-list">Skills: Agile Methodologies · Function apps · Code Refactoring · Ruby on Rails · JavaScript · Linux · Git</div>
-                    </div>
-
-                    <div class="job-entry">
-                        <h4>IT Analyst | Cloud Application Developer <span style="float: right; font-size: 0.8em; font-weight: normal; color: #aaa;">Feb 2013 - Apr 2013 (3 mos)</span></h4>
-                        <div class="job-details">Greater Sydney Area · On-site</div>
-                        <p><strong>Client:</strong> Westpac Bank</p>
-                        <p>Onsite counterpart and deployed Enterprise Social Collaboration platform for a large Bank in Sydney.</p>
-                        <div class="skills-list">Skills: Cascading Style Sheets (CSS) · Amazon Web Services (AWS) · Cloud Computing · Code Refactoring · JavaScript · Linux · Git</div>
-                    </div>
-
-                    <div class="job-entry">
-                        <h4>System Engineer <span style="float: right; font-size: 0.8em; font-weight: normal; color: #aaa;">Mar 2009 - Feb 2013 (4 yrs)</span></h4>
-                        <div class="job-details">Mumbai Area, India</div>
-                        <p>Developer and System Admin for internal TCS and TATA Group ideation & social networking product. Server provisioning in Redhat Linux.</p>
-                        <div class="skills-list">Skills: Cascading Style Sheets (CSS) · Red Hat Linux · C++ · Ruby on Rails · JavaScript · Linux · Git</div>
-                    </div>
-                </div>
-
-                <div class="education">
-                    <span class="highlights"><em>Education</em></span>
-                    <div class="table-responsive">
-                        <table class="table table-hover table-condensed table-striped table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Qualification</th>
-                                    <th>Board / University</th>
-                                    <th>Year of Passing</th>
-                                    <th>% of Marks</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>B.E (Instrumentation Engineering)</td>
-                                    <td>Anna University</td>
-                                    <td>2008</td>
-                                    <td>74</td>
-                                </tr>
-                                <tr>
-                                    <td>HSC</td>
-                                    <td>State Board</td>
-                                    <td>2004</td>
-                                    <td>85.6</td>
-                                </tr>
-                                <tr>
-                                    <td>SSC</td>
-                                    <td>State Board</td>
-                                    <td>2002</td>
-                                    <td>89.9</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-portrait">
+        <div class="avatar-wrap">
+          <span class="avatar-fallback" aria-hidden="true">SS</span>
+          <img src="https://raw.githubusercontent.com/sasidaran/sasidaran.github.io/master/sasi%20passport%20size%20photo_1.jpg" alt="Sasidaran Sudhakaran" width="136" height="136" data-avatar loading="eager" fetchpriority="high" decoding="async" />
         </div>
+      </div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Sasidaran Sudhakaran · Sydney, Australia</span>
+      <h1>Building data platforms that <span class="grad">move banks forward.</span></h1>
+      <p class="headline-line">Lead Data Engineer (Principal Engineer capacity) | Azure Synapse &amp; Databricks | Generative AI Leader | AI Agents | Sydney</p>
+      <p class="lead"><strong>Lead Data Engineer working in Principal Engineer capacity</strong> at TCS for ING Australia — with <strong>17+ years</strong> across data engineering, technical architecture, AI agents, APIs and DevOps for some of the world's biggest banks.</p>
+      <p class="lead">From migrating 700 source files to the cloud to creating frameworks that deliver large savings, I turn complex legacy estates into modern, reliable data products. Google Generative AI Leader (2025–2028), GitHub Foundations certified.</p>
+      <div class="top-skills" aria-label="Top skills"><span class="ts-label">Top skills</span><span>Data Engineering</span><span>Azure Synapse</span><span>Databricks</span><span>PySpark</span><span>AI Agents</span></div>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#impact">See the impact ↓</a>
+        <a class="btn" href="https://www.linkedin.com/in/sasidarans" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/sasidaran" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="hero-links">
+        <button type="button" data-copy-email>✉ Copy my email</button>
+        <a href="#experience">17+ years, 4 countries →</a>
+        <a href="#certifications">Google Gen AI · GitHub · Azure certified</a>
+      </div>
     </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+
+    <aside class="focus-card" aria-label="Current role">
+      <div class="focus-inner">
+        <div class="profile-row">
+          <div class="avatar-wrap">
+            <span class="avatar-fallback" aria-hidden="true">SS</span>
+            <img src="https://raw.githubusercontent.com/sasidaran/sasidaran.github.io/master/sasi%20passport%20size%20photo_1.jpg" alt="Sasidaran Sudhakaran" width="148" height="148" data-avatar loading="eager" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="profile-id">
+            <p class="name">Sasidaran Sudhakaran</p>
+            <p class="role-line">Lead Data Engineer · Principal capacity · Sydney</p>
+            <div class="profile-chips"><span>17+ years</span><span>Google Gen AI Leader</span><span>AI agents</span></div>
+          </div>
+        </div>
+        <div class="focus-top">
+          <span class="mono">Current focus</span>
+          <span class="live"><span class="dot" aria-hidden="true"></span>Feb 2023 — Present</span>
+        </div>
+        <h2>Lead Data Engineer, Principal capacity</h2>
+        <p class="focus-sub">TCS · Client: ING Australia, Sydney</p>
+
+        <div class="pipeline" aria-label="Data pipeline: sources to Azure Data Factory to Databricks to Synapse to data products">
+          <div class="node"><div class="ball"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></div><small>700 source files</small></div>
+          <div class="pipe-line" aria-hidden="true"></div>
+          <div class="node"><div class="ball"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h9M4 12h13M4 18h7"/><path d="M17 3l3 3-3 3M20 15l-3 3 3 3" transform="translate(-1 0)"/></svg></div><small>ADF pipelines</small></div>
+          <div class="pipe-line" aria-hidden="true"></div>
+          <div class="node"><div class="ball"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><small>Databricks · PySpark</small></div>
+          <div class="pipe-line" aria-hidden="true"></div>
+          <div class="node"><div class="ball"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" stroke-linejoin="round"/></svg></div><small>Synapse data products</small></div>
+        </div>
+
+        <dl class="meta">
+          <div><dt>Platform</dt><dd>Azure · Databricks · PySpark</dd></div>
+          <div><dt>Building</dt><dd>Decentralised data lake &amp; AI agents</dd></div>
+          <div><dt>Known for</dt><dd>KMR DPEF framework, large bank savings</dd></div>
+          <div><dt>Recognition</dt><dd>Consecutive quarterly awards</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats" aria-label="Career highlights in numbers">
+    <div class="stat reveal"><div class="num"><span data-count="17">17</span>+</div><p>Years across data engineering, architecture, APIs &amp; DevOps</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="700">700</span></div><p>Source files migrated from on-premises to cloud — team led by me</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="4">4</span></div><p>Countries worked in, leading teams across time zones</p></div>
+    <div class="stat reveal"><div class="num">Back-to-back</div><p>Quarterly awards, recognised consecutively for delivery impact</p></div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Azure Synapse</span><span>Databricks</span><span>PySpark</span><span>AI Agents</span><span>Kafka</span><span>Kubernetes</span><span>Terraform</span><span>Python</span><span>Azure Data Factory</span><span>DevOps</span><span>Microservices</span><span>Data Products</span>
+    </div>
+  </div>
+
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head reveal">
+      <span class="idx">01</span>
+      <h2 id="about-h">About — what I do</h2>
+      <p>The LinkedIn summary, in short: bank data platforms, modernised properly — and AI agents that earn their keep.</p>
+    </div>
+    <div class="about-grid">
+      <article class="about-copy reveal">
+        <div class="about-photo">
+          <div class="avatar-wrap">
+            <span class="avatar-fallback" aria-hidden="true">SS</span>
+            <img src="https://raw.githubusercontent.com/sasidaran/sasidaran.github.io/master/sasi%20passport%20size%20photo_1.jpg" alt="Sasidaran Sudhakaran" width="96" height="96" data-avatar loading="lazy" decoding="async" />
+          </div>
+          <div class="profile-id">
+            <p class="name">Sasidaran Sudhakaran</p>
+            <p class="role-line">Lead Data Engineer · Principal capacity · Sydney, Australia</p>
+            <div class="profile-chips"><span>17+ years</span><span>Azure Synapse &amp; Databricks</span><span>AI agents</span></div>
+          </div>
+        </div>
+        <p>I'm a <strong>Lead Data Engineer working in Principal Engineer capacity</strong> at TCS for <strong>ING Australia</strong> in Sydney, with <strong>17+ years</strong> across data engineering, technical architecture, APIs and DevOps.</p>
+        <p>Right now I'm helping modernise ING's data warehouse into a <strong>decentralised data lake</strong> on Azure Synapse Analytics and Databricks/PySpark. I led the team that migrated <strong>700 source files</strong> from on-premises to the cloud, and I created the <strong>KMR DPEF framework</strong> for data-product builds — delivering large savings to the bank and consecutive quarterly awards.</p>
+        <p>Before that, as a Technical Architect, I built full-stack API platforms and led DevOps with ECS/EKS/AKS, Terraform and Ansible. My delivery spans Australia, India and Luxembourg, for clients in Switzerland and the USA as well — ING, Westpac, Royal Bank of Canada, Credit Suisse, NiSource and Tata Group.</p>
+        <p>Now I'm building <strong>practical AI agents for data teams</strong> — automating the repetitive engineering and operations work around pipelines. I'm a <strong>Google Generative AI Leader (2025–2028)</strong>, GitHub Foundations certified, with Databricks Fundamentals accreditation completed.</p>
+        <p class="signoff">— Sasidaran Sudhakaran, Sydney</p>
+      </article>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <div class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></div>
+          <h3>Data Platform Modernisation</h3>
+          <p>Warehouse-to-lake migrations on Azure Synapse, Databricks, ADF and PySpark — stable, observable, trusted.</p>
+          <p class="proof"><span>Proof:</span> 700 source files migrated to cloud at ING Australia</p>
+        </article>
+        <article class="pillar reveal">
+          <div class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+          <h3>Data Products &amp; Frameworks</h3>
+          <p>Reusable frameworks and data marts so teams ship data products the same good way, every time.</p>
+          <p class="proof"><span>Proof:</span> Created KMR DPEF — large savings to the bank</p>
+        </article>
+        <article class="pillar reveal">
+          <div class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0v-3a5 5 0 0 1 5-5z"/><circle cx="9.5" cy="12" r=".6" fill="currentColor"/><circle cx="14.5" cy="12" r=".6" fill="currentColor"/><path d="M4 13v2M20 13v2M9 21h6"/></svg></div>
+          <h3>AI Agents &amp; GenAI</h3>
+          <p>Practical agents plugged into data platforms, automating pipeline engineering and operations work.</p>
+          <p class="proof"><span>Proof:</span> Google Generative AI Leader, 2025–2028</p>
+        </article>
+        <article class="pillar reveal">
+          <div class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+          <h3>Cloud, DevOps &amp; APIs</h3>
+          <p>Full-stack API platforms, Kubernetes, Terraform/Ansible and CI/CD that deploys itself.</p>
+          <p class="proof"><span>Proof:</span> Architect for Credit Suisse &amp; NiSource platforms</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact" aria-labelledby="impact-h">
+    <div class="sec-head reveal">
+      <span class="idx">02</span>
+      <h2 id="impact-h">Impact that ships</h2>
+      <p>Not just pipelines — platforms, frameworks and teams that changed how banks build with data.</p>
+    </div>
+    <div class="bento">
+      <article class="card span3 reveal">
+        <div class="big"><span data-count="700">700</span> files</div>
+        <h3>Cloud migration, led end-to-end</h3>
+        <p>Led the team that migrated 700 source files from on-premises systems to the cloud at ING Australia — modernising ingestion while keeping pipelines stable, observable and trusted by the business.</p>
+        <div class="tags"><span class="tag">Azure</span><span class="tag">ADF</span><span class="tag">Team leadership</span></div>
+      </article>
+      <article class="card span3 reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+        <h3>Created the KMR DPEF framework</h3>
+        <p>Designed and built the KMR DPEF framework for data-product builds — standardising how teams ship data products and delivering large savings to the bank.</p>
+        <div class="tags"><span class="tag">Data products</span><span class="tag">Framework design</span><span class="tag">Cost savings</span></div>
+      </article>
+      <article class="card span2 reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0v-3a5 5 0 0 1 5-5z"/><circle cx="9.5" cy="12" r=".6" fill="currentColor"/><circle cx="14.5" cy="12" r=".6" fill="currentColor"/><path d="M4 13v2M20 13v2M9 21h6"/></svg></div>
+        <h3>AI agents, built for real work</h3>
+        <p>Building AI agents that plug into data platforms — automating the repetitive engineering and operations work around pipelines.</p>
+        <div class="tags"><span class="tag">AI agents</span><span class="tag">Automation</span></div>
+      </article>
+      <article class="card span2 reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+        <h3>Warehouse → decentralised lake</h3>
+        <p>Helping ING move from a central warehouse to a decentralised data lake on Azure Synapse, Databricks, ADF and PySpark — with data marts teams can actually own.</p>
+        <div class="tags"><span class="tag">Synapse</span><span class="tag">Databricks</span><span class="tag">PySpark</span></div>
+      </article>
+      <article class="card span2 reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18.2 8.5a4.5 4.5 0 1 0 0 7L12 12l-6.2 3.5a4.5 4.5 0 1 1 0-7L12 12l6.2-3.5z" transform="rotate(0 12 12)"/></svg></div>
+        <h3>DevOps that deploys itself</h3>
+        <p>CI/CD with Azure DevOps and Jenkins, Docker on ACR/ECR, Kubernetes on AKS/EKS, infrastructure as code with Terraform and Ansible.</p>
+        <div class="tags"><span class="tag">CI/CD</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span></div>
+      </article>
+      <article class="card span6 reveal">
+        <div class="wide-flex">
+          <div class="grow">
+            <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+            <h3>Global leadership, bank-grade delivery</h3>
+            <p>Onsite lead in Luxembourg coordinating a 14-member offshore team for Royal Bank of Canada; delivery across ING, Westpac, Credit Suisse, NiSource and Tata Group — in Australia, Luxembourg, India and beyond. Consecutive quarterly awards along the way.</p>
+          </div>
+          <div class="wide-num"><div class="big"><span data-count="14">14</span></div><small>member offshore team led</small></div>
+          <div class="wide-num"><div class="big"><span data-count="5">5</span>+</div><small>global banking &amp; energy clients</small></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-head reveal">
+      <span class="idx">03</span>
+      <h2 id="skills-h">Skills, filtered your way</h2>
+      <p>Tap a category to focus. Seventeen years of stack — from data lakes and AI agents to Kubernetes and Rails.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter skills by category">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All skills</button>
+      <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data &amp; AI</button>
+      <button class="filter-btn" type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
+      <button class="filter-btn" type="button" data-filter="devops" aria-pressed="false">DevOps</button>
+      <button class="filter-btn" type="button" data-filter="languages" aria-pressed="false">Languages &amp; APIs</button>
+    </div>
+    <p class="skills-count" id="skillsCount" aria-live="polite"></p>
+    <div class="skills-grid" id="skillsGrid">
+      <article class="skill-group reveal" data-cat="data">
+        <h3><span class="swatch" aria-hidden="true"></span>Data &amp; AI</h3>
+        <p>Modern data platforms, streaming, and agents on top.</p>
+        <div class="chips">
+          <span class="chip">Data Engineering</span><span class="chip">Azure Synapse</span><span class="chip">Databricks</span><span class="chip">Azure Data Factory</span>
+          <span class="chip">ETL / ELT</span><span class="chip">Data marts &amp; warehouses</span><span class="chip">Kafka / Event Hub</span>
+          <span class="chip">AI agents</span><span class="chip">Generative AI</span><span class="chip">Query optimisation</span><span class="chip">Data products</span>
+        </div>
+      </article>
+      <article class="skill-group reveal" data-cat="cloud">
+        <h3><span class="swatch" aria-hidden="true"></span>Cloud</h3>
+        <p>Azure-first, with cloud credentials across Azure and AWS, serverless where it counts.</p>
+        <div class="chips">
+          <span class="chip">Microsoft Azure</span><span class="chip">Amazon Web Services (AWS)</span><span class="chip">Cloud Computing</span><span class="chip">Azure Functions</span>
+          <span class="chip">Azure Data Lake</span><span class="chip">AKS / EKS / ECS</span>
+        </div>
+      </article>
+      <article class="skill-group reveal" data-cat="devops">
+        <h3><span class="swatch" aria-hidden="true"></span>DevOps</h3>
+        <p>Pipelines, containers and infrastructure as code — observable end to end.</p>
+        <div class="chips">
+          <span class="chip">Azure DevOps</span><span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">Docker · ACR / ECR</span>
+          <span class="chip">Kubernetes · AKS / EKS</span><span class="chip">Terraform</span><span class="chip">Ansible</span>
+          <span class="chip">ELK / Grafana</span><span class="chip">CI/CD</span>
+        </div>
+      </article>
+      <article class="skill-group reveal" data-cat="languages">
+        <h3><span class="swatch" aria-hidden="true"></span>Languages &amp; APIs</h3>
+        <p>Full-stack roots: services, databases and the glue between them.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">PySpark</span><span class="chip">Go</span>
+          <span class="chip">Ruby on Rails</span><span class="chip">Microservices APIs</span>
+          <span class="chip">PostgreSQL</span><span class="chip">SQL Server / Oracle</span><span class="chip">PowerShell / Shell</span><span class="chip">Linux</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="sec-head reveal">
+      <span class="idx">04</span>
+      <h2 id="projects-h">Featured projects</h2>
+      <p>Selected public repos and experiments from my GitHub — hands-on practice in infrastructure as code, Rails, APIs and the web, alongside the bank platforms above.</p>
+    </div>
+    <div class="projects-grid">
+
+      <a class="project-card featured reveal" href="https://github.com/sasidaran/sasidaran.github.io" target="_blank" rel="noopener" aria-label="sasidaran.github.io repository on GitHub (opens in a new tab)">
+        <div class="repo-top">
+          <span class="repo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <span class="repo-badge">Self Resume · You're looking at it</span>
+        </div>
+        <h3>sasidaran.github.io</h3>
+        <p>My Self Resume — this portfolio and resume site, published with GitHub Pages — a single self-contained page with responsive design and a dark/light theme.</p>
+        <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Responsive</span><span class="tag">Dark / light</span></div>
+        <div class="repo-foot"><span class="repo-lang"><span class="lang-dot html" aria-hidden="true"></span>HTML · CSS · JS</span><span class="view-repo">View repo ↗</span></div>
+      </a>
+
+      <a class="project-card reveal" href="https://github.com/sasidaran/terraform_practice" target="_blank" rel="noopener" aria-label="terraform_practice repository on GitHub (opens in a new tab)">
+        <div class="repo-top">
+          <span class="repo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+          <span class="repo-badge plain">Experiment</span>
+        </div>
+        <h3>terraform_practice</h3>
+        <p>Infrastructure-as-code practice with Terraform — working through variables and sample configuration for provisioning cloud resources.</p>
+        <div class="tags"><span class="tag">Terraform</span><span class="tag">IaC</span><span class="tag">Cloud</span></div>
+        <div class="repo-foot"><span class="repo-lang"><span class="lang-dot tf" aria-hidden="true"></span>Terraform</span><span class="view-repo">View repo ↗</span></div>
+      </a>
+
+      <a class="project-card reveal" href="https://github.com/sasidaran/action_cable_5" target="_blank" rel="noopener" aria-label="action_cable_5 repository on GitHub (opens in a new tab)">
+        <div class="repo-top">
+          <span class="repo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <span class="repo-badge plain">Experiment</span>
+        </div>
+        <h3>action_cable_5</h3>
+        <p>Rails real-time app experiment using Action Cable for WebSocket features, wired up with a Jenkinsfile and GitHub workflows for CI.</p>
+        <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">WebSockets</span><span class="tag">CI</span></div>
+        <div class="repo-foot"><span class="repo-lang"><span class="lang-dot rb" aria-hidden="true"></span>Ruby</span><span class="view-repo">View repo ↗</span></div>
+      </a>
+
+      <a class="project-card reveal" href="https://github.com/sasidaran/api_auth" target="_blank" rel="noopener" aria-label="api_auth repository on GitHub (opens in a new tab)">
+        <div class="repo-top">
+          <span class="repo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+          <span class="repo-badge plain">Experiment</span>
+        </div>
+        <h3>api_auth</h3>
+        <p>Rails API authentication experiment — exploring how to secure API endpoints, with an RSpec test setup covering the behaviour.</p>
+        <div class="tags"><span class="tag">APIs</span><span class="tag">Auth</span><span class="tag">RSpec</span></div>
+        <div class="repo-foot"><span class="repo-lang"><span class="lang-dot rb" aria-hidden="true"></span>Ruby</span><span class="view-repo">View repo ↗</span></div>
+      </a>
+
+      <a class="project-card reveal" href="https://github.com/sasidaran/GeoMaps" target="_blank" rel="noopener" aria-label="GeoMaps repository on GitHub (opens in a new tab)">
+        <div class="repo-top">
+          <span class="repo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10.5" r="2.8"/></svg></span>
+          <span class="repo-badge plain">Experiment</span>
+        </div>
+        <h3>GeoMaps</h3>
+        <p>Rails mapping application experiment — building location-based features and working with geographic data on the web.</p>
+        <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">Maps</span><span class="tag">Geo data</span></div>
+        <div class="repo-foot"><span class="repo-lang"><span class="lang-dot rb" aria-hidden="true"></span>Ruby</span><span class="view-repo">View repo ↗</span></div>
+      </a>
+
+      <a class="project-card reveal" href="https://github.com/sasidaran/project-html-website" target="_blank" rel="noopener" aria-label="project-html-website repository on GitHub (opens in a new tab)">
+        <div class="repo-top">
+          <span class="repo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg></span>
+          <span class="repo-badge plain">Experiment</span>
+        </div>
+        <h3>project-html-website</h3>
+        <p>A sample website built with plain HTML, CSS and JavaScript — the fundamentals, no framework required.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        <div class="repo-foot"><span class="repo-lang"><span class="lang-dot html" aria-hidden="true"></span>HTML · CSS · JS</span><span class="view-repo">View repo ↗</span></div>
+      </a>
+
+    </div>
+    <p class="more-projects reveal"><a href="https://github.com/sasidaran?tab=repositories" target="_blank" rel="noopener">More experiments on GitHub ↗</a></p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="sec-head reveal">
+      <span class="idx">05</span>
+      <h2 id="exp-h">Experience</h2>
+      <p>One employer, many banks, four countries. Tap any role to expand the details.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="role reveal">
+        <details class="role-card" open>
+          <summary>
+            <div class="role-head">
+              <h3>Lead Data Engineer <span style="color:var(--muted);font-weight:600">(Principal Engineer capacity)</span></h3>
+              <span class="role-org">TCS · ING Australia</span> <span class="role-loc">— Sydney</span>
+            </div>
+            <span class="date-pill now">Feb 2023 — Present</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="role-body">
+            <ul>
+              <li><strong>Led the migration of 700 source files</strong> from on-premises to cloud, coordinating the team and keeping delivery on track.</li>
+              <li><strong>Created the KMR DPEF framework</strong> for data-product builds, delivering large savings to the bank.</li>
+              <li>Building ING's move from a central warehouse to a <strong>decentralised data lake</strong> with Azure Synapse, Databricks, ADF and PySpark.</li>
+              <li>Designing <strong>data marts</strong>, optimising queries, and hardening error handling for pipeline stability.</li>
+              <li>Monitoring and reliability work, <strong>root-cause analysis</strong>, and deployments through Azure DevOps.</li>
+              <li>Building <strong>AI agents</strong> alongside the data platform; recognised with consecutive quarterly awards.</li>
+            </ul>
+            <div class="tags"><span class="tag">Azure Synapse</span><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">ADF</span><span class="tag">AI agents</span></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="role reveal">
+        <details class="role-card">
+          <summary>
+            <div class="role-head">
+              <h3>Technical Architect — Full-Stack APIs &amp; DevOps Lead</h3>
+              <span class="role-org">TCS · Credit Suisse &amp; NiSource</span>
+            </div>
+            <span class="date-pill">Nov 2019 — Jan 2023</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="role-body">
+            <ul>
+              <li>Architected full-stack API platforms and led DevOps for banking and energy clients.</li>
+              <li>Container platforms on <strong>ECS, EKS and AKS</strong> with Docker and Kubernetes.</li>
+              <li>Infrastructure as code with <strong>Terraform and Ansible</strong>; CI/CD via Jenkins, Git, ACR and JFrog.</li>
+              <li>Code reviews, security hardening and technical-debt reduction across services.</li>
+              <li>Automation in <strong>Python and Bash</strong> to remove manual operations work.</li>
+            </ul>
+            <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">Microservices</span></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="role reveal">
+        <details class="role-card">
+          <summary>
+            <div class="role-head">
+              <h3>Senior Technical Systems Analyst</h3>
+              <span class="role-org">TCS · Royal Bank of Canada</span> <span class="role-loc">— Luxembourg</span>
+            </div>
+            <span class="date-pill">Sep 2015 — Oct 2019</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="role-body">
+            <ul>
+              <li><strong>Onsite lead</strong> in Luxembourg coordinating a <strong>14-member offshore team</strong>.</li>
+              <li>Led the upgrade from <strong>Rails 1/2/3 to Rails 5</strong> — migration planning with data integrity front and centre.</li>
+              <li>Training and change management so the business landed the upgrade smoothly.</li>
+            </ul>
+            <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">Team leadership</span><span class="tag">Migration</span></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="role reveal">
+        <details class="role-card">
+          <summary>
+            <div class="role-head">
+              <h3>Senior Developer → System Engineer</h3>
+              <span class="role-org">TCS · Westpac, TCS Internal &amp; Tata Group</span> <span class="role-loc">— Sydney / Chennai / Mumbai</span>
+            </div>
+            <span class="date-pill">Mar 2009 — Aug 2015</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="role-body">
+            <ul>
+              <li>Built enterprise collaboration and ideation platforms, customised for <strong>Westpac, ING and SIAM</strong>.</li>
+              <li>Onsite deployment at Westpac in Sydney; reusable libraries adopted across projects.</li>
+              <li>Secure application development and Linux administration.</li>
+            </ul>
+            <div class="tags"><span class="tag">Enterprise platforms</span><span class="tag">Linux</span><span class="tag">Secure apps</span></div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" aria-labelledby="cert-h">
+    <div class="sec-head reveal">
+      <span class="idx">06</span>
+      <h2 id="cert-h">Certifications &amp; education</h2>
+      <p>Seven completed credentials across AI, data, cloud, DevOps/GitHub and agile delivery — current ones first, expired ones labelled as completed.</p>
+    </div>
+    <div class="cert-grid">
+      <div>
+        <h3 class="cert-group-label">Current credentials <span class="count">4</span></h3>
+        <div class="cert-list">
+          <article class="cert featured-cert reveal">
+            <div class="cert-top">
+              <div class="badge mark-google" aria-hidden="true">G</div>
+              <span class="status-chip">Current</span>
+            </div>
+            <h3>Generative AI Leader Certification</h3>
+            <p class="issuer">Google</p>
+            <div class="tags cert-skill"><span class="tag">Data Engineering</span><span class="tag">Generative AI</span></div>
+            <p class="dates">Issued Nov 2025 · Expires Nov 2028</p>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top">
+              <div class="badge mark-github" aria-hidden="true">GH</div>
+              <span class="status-chip">Current</span>
+            </div>
+            <h3>GitHub Foundations</h3>
+            <p class="issuer">GitHub</p>
+            <p class="dates">Issued May 2024 · Expires May 2027</p>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top">
+              <div class="badge mark-ms" aria-hidden="true">MS</div>
+              <span class="status-chip no-expiry">No expiry shown</span>
+            </div>
+            <h3>Microsoft Certified: Azure Fundamentals</h3>
+            <p class="issuer">Microsoft</p>
+            <p class="dates">Issued Apr 2022</p>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top">
+              <div class="badge mark-ms" aria-hidden="true">MS</div>
+              <span class="status-chip no-expiry">No expiry shown</span>
+            </div>
+            <h3>Microsoft Certified: Power Platform Fundamentals</h3>
+            <p class="issuer">Microsoft</p>
+            <p class="dates">Issued Mar 2022</p>
+          </article>
+        </div>
+
+        <h3 class="cert-group-label expired-label">Completed credentials — expired <span class="count">3</span></h3>
+        <div class="cert-list">
+          <article class="cert expired-cert reveal">
+            <div class="cert-top">
+              <div class="badge mark-db" aria-hidden="true">DB</div>
+              <span class="status-chip expired-chip">Completed · Expired May 2026</span>
+            </div>
+            <h3>Academy Accreditation – Databricks Fundamentals</h3>
+            <p class="issuer">Databricks</p>
+            <p class="dates">Issued May 2025 · Expired May 2026</p>
+          </article>
+          <article class="cert expired-cert reveal">
+            <div class="cert-top">
+              <div class="badge mark-aws" aria-hidden="true">aws</div>
+              <span class="status-chip expired-chip">Completed · Expired May 2025</span>
+            </div>
+            <h3>AWS Certified Solutions Architect – Associate</h3>
+            <p class="issuer">Amazon Web Services (AWS)</p>
+            <p class="dates">Issued May 2022 · Expired May 2025</p>
+          </article>
+          <article class="cert expired-cert reveal">
+            <div class="cert-top">
+              <div class="badge mark-scrum" aria-hidden="true">SA</div>
+              <span class="status-chip expired-chip">Completed · Expired Sep 2021</span>
+            </div>
+            <h3>Scrum Master Certified (SMC)</h3>
+            <p class="issuer">Scrum Alliance</p>
+            <p class="dates">Issued Sep 2019 · Expired Sep 2021</p>
+          </article>
+        </div>
+      </div>
+      <div class="cert-side">
+        <article class="edu edu-insead reveal">
+          <span class="mono">Education</span>
+          <h3>INSEAD</h3>
+        </article>
+        <article class="edu reveal">
+          <span class="mono">Education</span>
+          <h3>B.E. Instrumentation Engineering</h3>
+          <p>Anna University</p>
+          <p>Noorul Islam College of Engineering, Kanyakumari</p>
+          <div class="year">2008</div>
+        </article>
+        <article class="cert-summary reveal">
+          <span class="mono">Credential snapshot</span>
+          <dl>
+            <div><dt>Completed credentials</dt><dd>7</dd></div>
+            <div><dt>Current / no expiry shown</dt><dd>4</dd></div>
+            <div><dt>Completed · expired</dt><dd>3</dd></div>
+          </dl>
+          <p>Full Licenses &amp; Certifications list on <a href="https://www.linkedin.com/in/sasidarans" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="contact-panel reveal">
+      <div class="contact-inner">
+        <span class="mono">07 · Contact</span>
+        <h2 id="contact-h">Let's build <span class="grad">what's next.</span></h2>
+        <p>Data platforms, AI agents, or a migration that needs a steady hand — I'm in Sydney and always up for a good engineering conversation.</p>
+        <div class="contact-ctas">
+          <a class="btn primary" href="https://www.linkedin.com/in/sasidarans" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          <button class="btn" type="button" data-copy-email>✉ Copy my email</button>
+          <a class="btn" href="https://github.com/sasidaran" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <p class="contact-email">ssasidaran86@gmail.com · Sydney, Australia</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> Sasidaran Sudhakaran · Sydney, Australia</span>
+    <span><a href="https://www.linkedin.com/in/sasidarans" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/sasidaran" target="_blank" rel="noopener">GitHub</a> · <a href="#top">Back to top ↑</a></span>
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var EMAIL = "ssasidaran86@gmail.com";
+
+  /* profile photo: repo passport photo, then GitHub avatar, then initials */
+  document.querySelectorAll("[data-avatar]").forEach(function(img){
+    function fallback(){
+      if (!img.dataset.fallbackDone){
+        img.dataset.fallbackDone = "1";
+        img.src = "https://github.com/sasidaran.png?size=460";
+      } else {
+        img.style.display = "none";
+      }
+    }
+    img.addEventListener("error", fallback);
+    if (img.complete && img.naturalWidth === 0) fallback();
+  });
+
+  /* theme toggle (in-memory only) */
+  var themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", function(){
+    var html = document.documentElement;
+    var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    themeBtn.textContent = next === "dark" ? "☀" : "☾";
+    themeBtn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  });
+
+  /* download a self-contained copy (ready for GitHub Pages) */
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    var clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll("details.role-card").forEach(function(d, i){ if (i > 0) d.removeAttribute("open"); });
+    clone.querySelectorAll(".reveal").forEach(function(el){ el.classList.remove("in"); });
+    var html = "<!doctype html>\n" + clone.outerHTML;
+    var blob = new Blob([html], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    showToast("Downloaded index.html — drop it into GitHub Pages");
+  });
+  window.addEventListener("beforeprint", function(){
+    document.querySelectorAll("details.role-card").forEach(function(d){ d.open = true; });
+  });
+
+  /* copy email + toast */
+  var toast = document.getElementById("toast"), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+  function copyEmail(){
+    function done(){ showToast("Email copied — " + EMAIL); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = EMAIL; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast(EMAIL); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(done, fallback);
+    } else { fallback(); }
+  }
+  document.querySelectorAll("[data-copy-email]").forEach(function(b){
+    b.addEventListener("click", copyEmail);
+  });
+
+  /* ticker: duplicate for seamless loop */
+  var track = document.getElementById("tickerTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* animated counters */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (reduced) { el.textContent = target; return; }
+    var start = null, dur = 1400;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if (!("IntersectionObserver" in window)) {
+    counters.forEach(animateCount);
+  } else {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { animateCount(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function(el){ cio.observe(el); });
+  }
+
+  /* skills filter */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var groups = document.querySelectorAll(".skill-group");
+  var grid = document.getElementById("skillsGrid");
+  var countEl = document.getElementById("skillsCount");
+  function updateCount(){
+    var visible = 0, chips = 0;
+    groups.forEach(function(g){
+      if (!g.hidden) { visible++; chips += g.querySelectorAll(".chip").length; }
+    });
+    countEl.textContent = "// showing " + chips + " skills across " + visible + (visible === 1 ? " category" : " categories");
+    grid.classList.toggle("single", visible === 1);
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var f = btn.getAttribute("data-filter");
+      groups.forEach(function(g){
+        var show = f === "all" || g.getAttribute("data-cat") === f;
+        g.hidden = !show;
+        if (show) { g.classList.add("in"); }
+      });
+      updateCount();
+    });
+  });
+  updateCount();
+
+  /* scroll progress + scrollspy + back-to-top */
+  var progress = document.getElementById("progress");
+  var navLinks = document.querySelectorAll(".nav-pill nav a");
+  var sections = ["about","impact","skills","projects","experience","certifications","contact"].map(function(id){
+    return document.getElementById(id);
+  });
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+    var current = null;
+    sections.forEach(function(s){
+      if (s && s.getBoundingClientRect().top <= 160) current = s.id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+    });
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
