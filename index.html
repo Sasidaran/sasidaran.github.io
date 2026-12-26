@@ -60,6 +60,32 @@
   ]
 }
 </script>
+<script>
+  /* Dynamic experience: completed years since the career start date,
+     recalculated from the visitor's current date on every page load.
+     Change CAREER_START_DATE (YYYY-MM-DD) if the exact joining date differs. */
+  var CAREER_START_DATE = "2009-03-01";
+  var experienceYears = (function(){
+    var parts = CAREER_START_DATE.split("-");
+    var startYear = +parts[0], startMonth = +parts[1], startDay = +parts[2];
+    var now = new Date();
+    var years = now.getFullYear() - startYear;
+    var month = now.getMonth() + 1;
+    var beforeAnniversary = month < startMonth || (month === startMonth && now.getDate() < startDay);
+    if (beforeAnniversary) years--;
+    return Math.max(years, 0);
+  })();
+  /* Keep meta descriptions and structured data in step with the same value.
+     The static text in the markup stays as the no-JS fallback. */
+  (function(){
+    var label = experienceYears + "+ years";
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function(meta){
+      meta.setAttribute("content", meta.getAttribute("content").replace(/\d+\+ years/g, label));
+    });
+    var ld = document.querySelector('script[type="application/ld+json"]');
+    if (ld) ld.textContent = ld.textContent.replace(/\d+\+ years/g, label);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -493,7 +519,7 @@
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Sasidaran Sudhakaran · Sydney, Australia</span>
       <h1>Building data platforms that <span class="grad">move banks forward.</span></h1>
       <p class="headline-line">Lead Data Engineer (Principal Engineer capacity) | Azure Synapse &amp; Databricks | Generative AI Leader | AI Agents | Sydney</p>
-      <p class="lead"><strong>Lead Data Engineer working in Principal Engineer capacity</strong> at TCS for ING Australia — with <strong>17+ years</strong> across data engineering, technical architecture, AI agents, APIs and DevOps for some of the world's biggest banks.</p>
+      <p class="lead"><strong>Lead Data Engineer working in Principal Engineer capacity</strong> at TCS for ING Australia — with <strong data-exp-years>17+ years</strong> across data engineering, technical architecture, AI agents, APIs and DevOps for some of the world's biggest banks.</p>
       <p class="lead">From migrating 700 source files to the cloud to creating frameworks that deliver large savings, I turn complex legacy estates into modern, reliable data products. Google Generative AI Leader (2025–2028), GitHub Foundations certified.</p>
       <div class="top-skills" aria-label="Top skills"><span class="ts-label">Top skills</span><span>Data Engineering</span><span>Azure Synapse</span><span>Databricks</span><span>PySpark</span><span>AI Agents</span></div>
       <div class="hero-ctas">
@@ -503,7 +529,7 @@
       </div>
       <div class="hero-links">
         <button type="button" data-copy-email>✉ Copy my email</button>
-        <a href="#experience">17+ years, 4 countries →</a>
+        <a href="#experience"><span data-exp-years>17+ years</span>, 4 countries →</a>
         <a href="#certifications">Google Gen AI · GitHub · Azure certified</a>
       </div>
     </div>
@@ -518,7 +544,7 @@
           <div class="profile-id">
             <p class="name">Sasidaran Sudhakaran</p>
             <p class="role-line">Lead Data Engineer · Principal capacity · Sydney</p>
-            <div class="profile-chips"><span>17+ years</span><span>Google Gen AI Leader</span><span>AI agents</span></div>
+            <div class="profile-chips"><span data-exp-years>17+ years</span><span>Google Gen AI Leader</span><span>AI agents</span></div>
           </div>
         </div>
         <div class="focus-top">
@@ -550,7 +576,7 @@
 
   <!-- STATS -->
   <div class="stats" aria-label="Career highlights in numbers">
-    <div class="stat reveal"><div class="num"><span data-count="17">17</span>+</div><p>Years across data engineering, architecture, APIs &amp; DevOps</p></div>
+    <div class="stat reveal"><div class="num"><span data-count="17" data-exp-count>17</span>+</div><p>Years across data engineering, architecture, APIs &amp; DevOps</p></div>
     <div class="stat reveal"><div class="num"><span data-count="700">700</span></div><p>Source files migrated from on-premises to cloud — team led by me</p></div>
     <div class="stat reveal"><div class="num"><span data-count="4">4</span></div><p>Countries worked in, leading teams across time zones</p></div>
     <div class="stat reveal"><div class="num">Back-to-back</div><p>Quarterly awards, recognised consecutively for delivery impact</p></div>
@@ -581,10 +607,10 @@
           <div class="profile-id">
             <p class="name">Sasidaran Sudhakaran</p>
             <p class="role-line">Lead Data Engineer · Principal capacity · Sydney, Australia</p>
-            <div class="profile-chips"><span>17+ years</span><span>Azure Synapse &amp; Databricks</span><span>AI agents</span></div>
+            <div class="profile-chips"><span data-exp-years>17+ years</span><span>Azure Synapse &amp; Databricks</span><span>AI agents</span></div>
           </div>
         </div>
-        <p>I'm a <strong>Lead Data Engineer working in Principal Engineer capacity</strong> at TCS for <strong>ING Australia</strong> in Sydney, with <strong>17+ years</strong> across data engineering, technical architecture, APIs and DevOps.</p>
+        <p>I'm a <strong>Lead Data Engineer working in Principal Engineer capacity</strong> at TCS for <strong>ING Australia</strong> in Sydney, with <strong data-exp-years>17+ years</strong> across data engineering, technical architecture, APIs and DevOps.</p>
         <p>Right now I'm helping modernise ING's data warehouse into a <strong>decentralised data lake</strong> on Azure Synapse Analytics and Databricks/PySpark. I led the team that migrated <strong>700 source files</strong> from on-premises to the cloud, and I created the <strong>KMR DPEF framework</strong> for data-product builds — delivering large savings to the bank and consecutive quarterly awards.</p>
         <p>Before that, as a Technical Architect, I built full-stack API platforms and led DevOps with ECS/EKS/AKS, Terraform and Ansible. My delivery spans Australia, India and Luxembourg, for clients in Switzerland and the USA as well — ING, Westpac, Royal Bank of Canada, Credit Suisse, NiSource and Tata Group.</p>
         <p>Now I'm building <strong>practical AI agents for data teams</strong> — automating the repetitive engineering and operations work around pipelines. I'm a <strong>Google Generative AI Leader (2025–2028)</strong>, GitHub Foundations certified, with Databricks Fundamentals accreditation completed.</p>
@@ -676,7 +702,7 @@
     <div class="sec-head reveal">
       <span class="idx">03</span>
       <h2 id="skills-h">Skills, filtered your way</h2>
-      <p>Tap a category to focus. Seventeen years of stack — from data lakes and AI agents to Kubernetes and Rails.</p>
+      <p>Tap a category to focus. <span data-exp-years>17+ years</span> of stack — from data lakes and AI agents to Kubernetes and Rails.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter skills by category">
       <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All skills</button>
@@ -1041,6 +1067,17 @@
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var EMAIL = "ssasidaran86@gmail.com";
+
+  /* dynamic experience (calculated in <head> from CAREER_START_DATE) */
+  if (typeof experienceYears === "number") {
+    document.querySelectorAll("[data-exp-years]").forEach(function(el){
+      el.textContent = experienceYears + "+ years";
+    });
+    document.querySelectorAll("[data-exp-count]").forEach(function(el){
+      el.setAttribute("data-count", experienceYears);
+      el.textContent = experienceYears;
+    });
+  }
 
   /* profile photo: repo passport photo, then GitHub avatar, then initials */
   document.querySelectorAll("[data-avatar]").forEach(function(img){
